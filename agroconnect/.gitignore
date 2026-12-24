@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+supabase/.temp/
+supabase/.branches/
+# Le .gitignore racine exclut *.sql : les migrations doivent être versionnées
+!*.sql
