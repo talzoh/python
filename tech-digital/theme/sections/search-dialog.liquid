@@ -1,0 +1,15 @@
+<dialog class="search-dialog" id="search-dialog" aria-label="{{ 'search.title' | t }}">
+  <div class="wrap">
+    <form class="search-form" action="{{ routes.search_url }}" role="search">
+      {% render 'icon', name: 'search' %}
+      <label class="visually-hidden" for="search-input">{{ 'accessibility.search' | t }}</label>
+      <input id="search-input" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off" autofocus>
+      <input type="hidden" name="type" value="product">
+      <button class="icon-btn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </form>
+    <div data-suggest aria-live="polite"></div>
+  </div>
+</dialog>
+{% schema %}
+{"name":"Recherche","settings":[]}
+{% endschema %}

@@ -1,0 +1,21 @@
+<div class="wrap section">
+  <div class="section-head"><h2>{{ section.settings.title | escape }}</h2></div>
+  <div class="cats">
+    {%- for block in section.blocks -%}
+      {%- assign c = block.settings.collection -%}
+      {%- assign img = block.settings.image | default: c.image -%}
+      <a class="cat{% if block.settings.wide %} cat--wide{% endif %}" href="{{ c.url | default: routes.all_products_collection_url }}" data-reveal {{ block.shopify_attributes }}>
+        {%- if img != blank -%}
+          {{ img | image_url: width: 1400 | image_tag: widths: '360,540,720,1080,1400', sizes: '(min-width: 800px) 50vw, 100vw', loading: 'lazy', alt: '' }}
+        {%- elsif block.settings.visual != 'none' -%}
+          {%- assign file = 'cat-' | append: block.settings.visual | append: '.webp' -%}
+          <img src="{{ file | asset_url }}" width="1000" height="1200" alt="" loading="lazy">
+        {%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+        <span class="cat__label">{{ block.settings.title | default: c.title | escape }} {% render 'icon', name: 'arrow' %}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Catégories","tag":"section","settings":[{"type":"text","id":"title","label":"Titre","default":"Équipez chaque moment de la journée"}],"blocks":[{"type":"category","name":"Catégorie","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"text","id":"title","label":"Titre","info":"Vide : nom de la collection"},{"type":"image_picker","id":"image","label":"Image","info":"Vide : image de la collection, puis visuel par défaut."},{"type":"select","id":"visual","label":"Visuel par défaut","default":"none","options":[{"value":"none","label":"Aucun"},{"value":"audio","label":"Audio"},{"value":"charge","label":"Charge"},{"value":"phone","label":"Smartphone"},{"value":"watch","label":"Montre"},{"value":"gadgets","label":"Gadgets"},{"value":"computer","label":"Informatique"}]},{"type":"checkbox","id":"wide","label":"Double largeur","default":false}]}],"presets":[{"name":"Catégories","blocks":[{"type":"category"},{"type":"category"}]}]}
+{% endschema %}

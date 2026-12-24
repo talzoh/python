@@ -1,0 +1,13 @@
+<div class="why">
+  <div class="wrap section why__in">
+    <div><h2>{{ section.settings.title | escape }}</h2>{%- if section.settings.text != blank -%}<p class="lead" style="margin-top:1.25rem">{{ section.settings.text | escape }}</p>{%- endif -%}</div>
+    <ul class="why__list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{% schema %}
+{"name":"Pourquoi nous choisir","tag":"section","settings":[{"type":"text","id":"title","label":"Titre","default":"Pourquoi choisir TECH DIGITAL ?"},{"type":"textarea","id":"text","label":"Texte"}],"blocks":[{"type":"reason","name":"Argument","settings":[{"type":"select","id":"icon","label":"Icône","default":"select","options":[{"value":"select","label":"Validation"},{"value":"lock","label":"Cadenas"},{"value":"truck","label":"Livraison"},{"value":"support","label":"Support"},{"value":"return","label":"Retour"}]},{"type":"text","id":"title","label":"Titre","default":"Argument"},{"type":"textarea","id":"text","label":"Texte"}]}],"presets":[{"name":"Pourquoi nous choisir"}]}
+{% endschema %}

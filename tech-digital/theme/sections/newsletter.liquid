@@ -1,0 +1,22 @@
+<div class="news">
+  <div class="wrap section news__in">
+    <h2 class="h1">{{ section.settings.title | escape }}</h2>
+    <p class="lead">{{ section.settings.text | escape }}</p>
+    {%- if section.settings.offer != blank -%}<p><strong>{{ section.settings.offer | escape }}</strong></p>{%- endif -%}
+    {%- form 'customer', id: 'newsletter-form' -%}
+      {%- if form.posted_successfully? -%}<p class="notice" role="status">{{ 'form.subscribed' | t }}</p>
+      {%- else -%}
+        {%- if form.errors -%}<div class="notice notice--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="news__form">
+          <div class="field"><label class="visually-hidden" for="news-email">{{ 'form.email' | t }}</label><input class="input" id="news-email" type="email" name="contact[email]" autocomplete="email" placeholder="prenom@exemple.fr" required></div>
+          <button class="btn btn--primary">{{ 'form.subscribe' | t }}</button>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+    <small>{{ section.settings.legal }}</small>
+  </div>
+</div>
+{% schema %}
+{"name":"Newsletter","tag":"section","settings":[{"type":"text","id":"title","label":"Titre","default":"ENTREZ DANS LE FUTUR DE LA TECHNOLOGIE"},{"type":"textarea","id":"text","label":"Texte","default":"Nouveautés, conseils d'utilisation et ventes privées, directement par e-mail."},{"type":"text","id":"offer","label":"Offre de bienvenue","info":"À remplir uniquement si le code promo existe et que l'e-mail automatique l'envoie."},{"type":"inline_richtext","id":"legal","label":"Mention RGPD","default":"En vous inscrivant, vous acceptez de recevoir nos e-mails. Vous pouvez vous désinscrire à tout moment grâce au lien présent dans chaque message."}],"presets":[{"name":"Newsletter"}]}
+{% endschema %}

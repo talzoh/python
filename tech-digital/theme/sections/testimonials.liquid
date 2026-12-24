@@ -1,0 +1,21 @@
+{%- if section.blocks.size > 0 or request.design_mode -%}
+<div class="wrap section" data-reveal>
+  <div class="section-head"><div><h2>{{ section.settings.title | escape }}</h2>{%- if section.settings.source != blank -%}<p>{{ section.settings.source | escape }}</p>{%- endif -%}</div></div>
+  {%- if section.blocks.size == 0 -%}<p class="hint">Section masquée sur la boutique tant qu'elle est vide. Ajoutez le bloc de votre app d'avis, ou des avis clients réels et vérifiés.</p>{%- endif -%}
+  <div class="reviews">
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}<div style="grid-column:1/-1">{% render block %}</div>
+      {%- else -%}
+        <figure class="review" {{ block.shopify_attributes }}>
+          <div class="stars"><span class="visually-hidden">{{ 'accessibility.stars' | t: n: block.settings.stars }}</span>{%- for i in (1..block.settings.stars) -%}{% render 'icon', name: 'star' %}{%- endfor -%}</div>
+          <blockquote>{{ block.settings.text | escape }}</blockquote>
+          <figcaption>{{ block.settings.author | escape }}{%- if block.settings.date != blank %}, {{ block.settings.date | escape }}{%- endif -%}{%- if block.settings.product != blank %} · {{ block.settings.product.title | escape }}{%- endif -%}</figcaption>
+        </figure>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{"name":"Avis clients","tag":"section","settings":[{"type":"text","id":"title","label":"Titre","default":"Ce que nos clients en disent"},{"type":"textarea","id":"source","label":"Origine et vérification des avis","info":"La loi impose d'indiquer si et comment les avis sont vérifiés."}],"blocks":[{"type":"@app"},{"type":"review","name":"Avis vérifié","settings":[{"type":"range","id":"stars","min":1,"max":5,"step":1,"label":"Note","default":5},{"type":"textarea","id":"text","label":"Avis (texte exact du client)"},{"type":"text","id":"author","label":"Prénom, initiale"},{"type":"text","id":"date","label":"Date"},{"type":"product","id":"product","label":"Produit"}]}],"presets":[{"name":"Avis clients"}]}
+{% endschema %}

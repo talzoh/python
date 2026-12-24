@@ -1,0 +1,107 @@
+{
+ "sections": {
+  "main": {
+   "type": "main-product",
+   "blocks": {
+    "b0": {
+     "type": "title"
+    },
+    "b1": {
+     "type": "rating"
+    },
+    "b2": {
+     "type": "price",
+     "settings": {
+      "reference_note": "Prix de référence : prix le plus bas pratiqué au cours des 30 jours précédant la réduction."
+     }
+    },
+    "b3": {
+     "type": "variants"
+    },
+    "b4": {
+     "type": "stock",
+     "settings": {
+      "low": 5
+     }
+    },
+    "b5": {
+     "type": "buy",
+     "settings": {
+      "dynamic": true
+     }
+    },
+    "b6": {
+     "type": "assurances",
+     "settings": {
+      "icon_1": "truck",
+      "title_1": "",
+      "text_1": "",
+      "icon_2": "return",
+      "title_2": "14 jours pour changer d’avis",
+      "text_2": "À compter de la réception, sans justification.",
+      "icon_3": "select",
+      "title_3": "Garantie légale de 2 ans",
+      "text_3": "Garantie légale de conformité, incluse sans supplément."
+     }
+    },
+    "b7": {
+     "type": "description"
+    },
+    "b8": {
+     "type": "specs",
+     "settings": {
+      "title": "Caractéristiques techniques"
+     }
+    },
+    "b9": {
+     "type": "box",
+     "settings": {
+      "title": "Dans la boîte"
+     }
+    },
+    "b10": {
+     "type": "accordion",
+     "settings": {
+      "title": "Garantie et retours",
+      "text": "<p>Vous disposez de 14 jours à compter de la réception pour vous rétracter, sans avoir à vous justifier.</p><p>Tous nos produits bénéficient de la garantie légale de conformité (2 ans à compter de la délivrance) et de la garantie contre les vices cachés. En cas de défaut, vous avez droit à la réparation ou au remplacement, puis, à défaut, à une réduction du prix ou au remboursement.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10"
+   ],
+   "settings": {}
+  },
+  "pairs": {
+   "type": "product-recommendations",
+   "settings": {
+    "title": "À associer",
+    "intent": "complementary",
+    "limit": 6
+   }
+  },
+  "related": {
+   "type": "product-recommendations",
+   "settings": {
+    "title": "Vous aimerez aussi",
+    "intent": "related",
+    "limit": 6
+   }
+  }
+ },
+ "order": [
+  "main",
+  "pairs",
+  "related"
+ ]
+}

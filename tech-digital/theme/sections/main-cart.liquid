@@ -1,0 +1,24 @@
+<div class="wrap">
+  <div class="page-head"><h1>{{ 'cart.title' | t }}</h1></div>
+  {%- if cart == empty -%}
+    <div class="empty" style="padding-top:0"><p class="lead">{{ 'cart.empty' | t }}</p><a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
+  {%- else -%}
+    <form class="cart-page" action="{{ routes.cart_url }}" method="post">
+      <div>
+        <ul>{%- for item in cart.items -%}<li>{% render 'cart-line', item: item, line: forloop.index %}</li>{%- endfor -%}</ul>
+        <div class="field" style="margin-top:2rem"><label for="cart-note">{{ 'cart.note' | t }}</label><textarea class="input" id="cart-note" name="note" style="min-height:6rem">{{ cart.note | escape }}</textarea></div>
+        <noscript><button class="btn btn--ghost" name="update">{{ 'cart.update' | t }}</button></noscript>
+      </div>
+      <aside>
+        {% render 'free-shipping' %}
+        {% render 'cart-totals' %}
+        <button class="btn btn--primary btn--full" name="checkout">{% render 'icon', name: 'lock' %} {{ 'cart.checkout' | t }}</button>
+        {%- if additional_checkout_buttons -%}{{ content_for_additional_checkout_buttons }}{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="rte muted">{{ section.settings.text }}</div>{%- endif -%}
+      </aside>
+    </form>
+  {%- endif -%}
+</div>
+{% schema %}
+{"name":"Panier","tag":"section","settings":[{"type":"richtext","id":"text","label":"Réassurance","default":"<p>Paiement sécurisé. Vous disposez de 14 jours après réception pour changer d'avis.</p>"}]}
+{% endschema %}

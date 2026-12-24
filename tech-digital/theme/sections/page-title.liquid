@@ -1,0 +1,4 @@
+<div class="wrap"><div class="page-head" style="padding-bottom:0"><h1>{{ section.settings.title | default: page.title | escape }}</h1>{%- if page.content != blank -%}<div class="rte lead">{{ page.content }}</div>{%- endif -%}</div></div>
+{% schema %}
+{"name":"Titre de page","tag":"section","settings":[{"type":"text","id":"title","label":"Titre","info":"Vide : titre de la page"}],"presets":[{"name":"Titre de page"}]}
+{% endschema %}

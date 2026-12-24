@@ -1,0 +1,13 @@
+{%- doc -%}
+  Note issue du métachamp standard reviews.rating, rempli par une app d'avis. Rien ne s'affiche sans avis réel.
+  @param {product} product - Produit
+{%- enddoc -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- assign count = product.metafields.reviews.rating_count.value -%}
+{%- if rating != blank and count > 0 -%}
+  <div class="rating">
+    {% render 'icon', name: 'star' %}
+    <span aria-hidden="true">{{ rating.rating }}<span class="rating__count"> ({{ count }})</span></span>
+    <span class="visually-hidden">{{ 'product.rating' | t: rating: rating.rating, max: rating.scale_max, count: count }}</span>
+  </div>
+{%- endif -%}

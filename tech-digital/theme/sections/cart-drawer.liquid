@@ -1,0 +1,12 @@
+<dialog class="drawer" id="cart-drawer" aria-labelledby="cart-drawer-title">
+  <div class="drawer__in">
+    <div class="drawer__head">
+      <h2 id="cart-drawer-title">{{ 'cart.title' | t }}</h2>
+      <button class="icon-btn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div data-cart data-items="{{ cart.item_count }}" style="display:contents">{% render 'cart-contents' %}</div>
+  </div>
+</dialog>
+{% schema %}
+{"name":"Panier latéral","settings":[]}
+{% endschema %}

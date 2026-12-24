@@ -1,0 +1,53 @@
+<div class="wrap footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      {% render 'logo' %}
+      <p class="muted">{{ section.settings.slogan | escape }}</p>
+      {%- if settings.contact_email != blank -%}<a class="link" href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>{%- endif -%}
+      {%- assign networks = 'instagram,facebook,tiktok,youtube' | split: ',' -%}
+      <ul class="social">
+        {%- for n in networks -%}
+          {%- assign key = 'social_' | append: n -%}
+          {%- if settings[key] != blank -%}<li><a class="icon-btn" href="{{ settings[key] }}" rel="noopener" target="_blank" aria-label="{{ n | capitalize }}">{% render 'icon', name: n %}</a></li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+    {%- for block in section.blocks -%}
+      <nav {{ block.shopify_attributes }} aria-label="{{ block.settings.title | escape }}">
+        <h2>{{ block.settings.title | escape }}</h2>
+        <ul>
+          {%- if block.type == 'menu' -%}
+            {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+          {%- else -%}
+            {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endfor -%}
+            {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+            {%- if section.settings.withdraw_link != blank -%}<li><a class="withdraw" href="{{ section.settings.withdraw_link }}">{{ 'footer.withdraw' | t }}</a></li>{%- endif -%}
+            <li><button type="button" data-cookies>{{ 'footer.cookies' | t }}</button></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    {%- endfor -%}
+  </div>
+  <div class="footer__end">
+    <span>© {{ 'now' | date: '%Y' }} {{ settings.storefront_name | default: shop.name | escape }}</span>
+    {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+      {%- form 'localization', class: 'locale' -%}
+        {%- if localization.available_countries.size > 1 -%}
+          <label><span class="visually-hidden">Pays</span>
+          <select name="country_code">{%- for c in localization.available_countries -%}<option value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }} ({{ c.currency.symbol }})</option>{%- endfor -%}</select></label>
+        {%- endif -%}
+        {%- if localization.available_languages.size > 1 -%}
+          <label><span class="visually-hidden">Langue</span>
+          <select name="language_code">{%- for l in localization.available_languages -%}<option value="{{ l.iso_code }}"{% if l.iso_code == localization.language.iso_code %} selected{% endif %}>{{ l.endonym_name | capitalize }}</option>{%- endfor -%}</select></label>
+        {%- endif -%}
+        <noscript><button class="btn btn--ghost">OK</button></noscript>
+      {%- endform -%}
+    {%- endif -%}
+    {%- if shop.enabled_payment_types.size > 0 -%}
+      <ul class="pay" aria-label="{{ 'footer.payment' | t }}">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}</ul>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Pied de page","tag":"footer","enabled_on":{"groups":["footer"]},"settings":[{"type":"text","id":"slogan","label":"Slogan","default":"Upgrade Your Digital Life."},{"type":"url","id":"withdraw_link","label":"Page de rétractation","info":"Fonction obligatoire dans l'UE depuis le 19 juin 2026. Elle doit rester accessible sur toutes les pages."}],"blocks":[{"type":"menu","name":"Menu","settings":[{"type":"text","id":"title","label":"Titre","default":"Boutique"},{"type":"link_list","id":"menu","label":"Menu"}]},{"type":"policies","name":"Légal","limit":1,"settings":[{"type":"text","id":"title","label":"Titre","default":"Informations légales"},{"type":"link_list","id":"menu","label":"Liens supplémentaires"},{"type":"paragraph","content":"Les politiques saisies dans Paramètres > Politiques s'ajoutent automatiquement."}]}],"presets":[{"name":"Pied de page"}]}
+{% endschema %}

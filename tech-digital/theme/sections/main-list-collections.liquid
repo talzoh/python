@@ -1,0 +1,19 @@
+<div class="wrap" style="padding-bottom:var(--section)">
+  <div class="page-head"><h1>{{ 'collection.title' | t }}</h1></div>
+  {%- paginate collections by 24 -%}
+    <div class="cats">
+      {%- for c in collections -%}
+        {%- if c.handle != 'frontpage' -%}
+        <a class="cat" href="{{ c.url }}">
+          {%- assign img = c.featured_image -%}
+          {%- if img != blank -%}{{ img | image_url: width: 1000 | image_tag: widths: '360,540,720,1000', sizes: '(min-width: 800px) 25vw, 50vw', loading: 'lazy', alt: '' }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+          <span class="cat__label">{{ c.title | escape }} {% render 'icon', name: 'arrow' %}</span></a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{"name":"Liste des collections","tag":"section","settings":[]}
+{% endschema %}

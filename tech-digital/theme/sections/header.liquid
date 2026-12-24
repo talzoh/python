@@ -1,0 +1,60 @@
+<header class="header">
+  <div class="wrap header__in">
+    <button class="icon-btn header__menu" type="button" data-open="mobile-menu" aria-label="{{ 'accessibility.menu' | t }}" aria-haspopup="dialog">{% render 'icon', name: 'menu' %}</button>
+    <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} – {{ 'general.home' | t }}">{% render 'logo' %}</a>
+    <nav class="nav" aria-label="{{ 'accessibility.menu' | t }}">
+      <ul>
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details>
+                <summary>{{ link.title | escape }} {% render 'icon', name: 'chevron' %}</summary>
+                <ul>
+                  <li><a href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div class="header__tools">
+      <a class="icon-btn" href="{{ routes.search_url }}" data-open="search-dialog" aria-label="{{ 'accessibility.search' | t }}">{% render 'icon', name: 'search' %}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-btn account-link" href="{{ routes.account_url }}" aria-label="{{ 'accessibility.account' | t }}">{% render 'icon', name: 'account' %}</a>
+      {%- endif -%}
+      <a class="icon-btn" href="{{ routes.cart_url }}" data-open="cart-drawer" aria-label="{{ 'accessibility.cart' | t }}">
+        {% render 'icon', name: 'cart' %}
+        <span class="count" data-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+<dialog class="drawer drawer--left" id="mobile-menu" aria-label="{{ 'accessibility.menu' | t }}">
+  <div class="drawer__in">
+    <div class="drawer__head">{% render 'logo' %}<button class="icon-btn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+    <nav class="drawer__body mobile-nav">
+      <ul>
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}">{{ link.title | escape }}</a>
+            {%- if link.links.size > 0 -%}
+              <ul>{%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endfor -%}</ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    {%- if shop.customer_accounts_enabled -%}
+      <div class="drawer__foot"><a class="btn btn--ghost btn--full" href="{{ routes.account_url }}">{% render 'icon', name: 'account' %} {{ 'accessibility.account' | t }}</a></div>
+    {%- endif -%}
+  </div>
+</dialog>
+{% schema %}
+{"name":"En-tête","tag":"div","class":"header-section","enabled_on":{"groups":["header"]},"settings":[{"type":"link_list","id":"menu","label":"Menu principal","default":"main-menu"}]}
+{% endschema %}

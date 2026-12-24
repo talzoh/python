@@ -1,0 +1,134 @@
+{
+ "general": {
+  "page": "Page {{ page }}",
+  "previous": "Previous",
+  "next": "Next",
+  "home": "Home",
+  "back_home": "Back to home",
+  "view_all": "View all",
+  "read": "Read article"
+ },
+ "accessibility": {
+  "skip": "Skip to content",
+  "menu": "Menu",
+  "close": "Close",
+  "cart": "Cart",
+  "search": "Search",
+  "account": "Account",
+  "pagination": "Pagination",
+  "breadcrumb": "Breadcrumb",
+  "gallery": "Product gallery",
+  "show_image": "Show image {{ n }}",
+  "scroll_prev": "Previous products",
+  "scroll_next": "Next products",
+  "stars": "{{ n }} out of 5 stars"
+ },
+ "product": {
+  "price": "Price",
+  "reference_price": "Reference price",
+  "price_pending": "Price coming soon",
+  "from": "From",
+  "sold_out": "Sold out",
+  "unavailable": "Unavailable",
+  "soon": "Coming soon",
+  "add": "Add to cart",
+  "choose": "Choose options",
+  "view": "View product",
+  "quantity": "Quantity",
+  "increase": "Increase quantity",
+  "decrease": "Decrease quantity",
+  "in_stock": "In stock",
+  "low_stock": "Only {{ count }} left",
+  "backorder": "Available to order",
+  "tax_included": "Tax included.",
+  "shipping_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+  "shipping_plain": "Shipping calculated at checkout.",
+  "rating": "Rated {{ rating }} out of {{ max }}, {{ count }} reviews",
+  "related": "You may also like",
+  "complementary": "Pairs well with"
+ },
+ "cart": {
+  "title": "Your cart",
+  "empty": "Your cart is empty.",
+  "continue": "Explore the store",
+  "subtotal": "Subtotal",
+  "discounts": "Discounts",
+  "checkout": "Check out",
+  "view": "View cart",
+  "remove": "Remove",
+  "update": "Update",
+  "note": "Order notes",
+  "added": "Added to cart",
+  "error": "Something went wrong. Please try again.",
+  "taxes": "Tax included. Shipping and discount codes calculated at checkout.",
+  "taxes_excluded": "Taxes, shipping and discount codes calculated at checkout.",
+  "free_left_html": "<strong>{{ amount }}</strong> away from free shipping.",
+  "free_done": "You have free shipping.",
+  "upsell": "Complete your setup"
+ },
+ "collection": {
+  "filters": "Filter",
+  "sort": "Sort by",
+  "apply": "Apply",
+  "clear": "Clear all",
+  "remove_filter": "Remove filter",
+  "min": "Minimum price",
+  "max": "Maximum price",
+  "empty": "No products match these criteria.",
+  "soon": "Products in this collection are coming soon.",
+  "count": {
+   "one": "{{ count }} product",
+   "other": "{{ count }} products"
+  },
+  "title": "All categories"
+ },
+ "search": {
+  "title": "Search",
+  "placeholder": "Earbuds, USB-C charger, case…",
+  "results": {
+   "one": "{{ count }} result for “{{ terms }}”",
+   "other": "{{ count }} results for “{{ terms }}”"
+  },
+  "empty": "No results for “{{ terms }}”. Try a shorter term.",
+  "all": "See all results",
+  "products": "Products",
+  "others": "Collections and pages"
+ },
+ "form": {
+  "name": "Name",
+  "first_last": "Full name",
+  "email": "Email",
+  "phone": "Phone (optional)",
+  "order": "Order number",
+  "items": "Items concerned",
+  "items_help": "Leave blank for the whole order.",
+  "subject": "Subject",
+  "message": "Message",
+  "send": "Send message",
+  "success": "Message sent. We’ll reply by email.",
+  "subscribe": "Subscribe",
+  "subscribed": "Thanks, you’re subscribed.",
+  "withdraw_next": "Continue",
+  "withdraw_confirm": "Confirm withdrawal",
+  "withdraw_edit": "Edit",
+  "withdraw_check": "Check your details before confirming.",
+  "withdraw_success": "Your withdrawal request has been sent. Keep this page: an acknowledgement will be emailed to you.",
+  "password": "Password",
+  "enter": "Enter"
+ },
+ "footer": {
+  "withdraw": "Withdraw from contract here",
+  "payment": "Accepted payment methods",
+  "cookies": "Cookie preferences"
+ },
+ "error": {
+  "title": "This page is offline.",
+  "text": "The link changed or no longer exists. Your accessories are still here."
+ },
+ "gift": {
+  "title": "Your gift card",
+  "code": "Code",
+  "use": "Use gift card",
+  "expired": "This card is no longer active."
+ }
+}

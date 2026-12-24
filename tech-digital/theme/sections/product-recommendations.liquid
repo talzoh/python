@@ -1,0 +1,13 @@
+{%- assign intent = section.settings.intent -%}
+<div data-recommendations="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit={{ section.settings.limit }}&section_id={{ section.id }}&intent={{ intent }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="wrap" style="padding-bottom:var(--section)">
+      <div class="section-head"><h2>{{ section.settings.title | escape }}</h2>
+        <div class="rail-nav"><button class="icon-btn" type="button" data-prev aria-label="{{ 'accessibility.scroll_prev' | t }}">{% render 'icon', name: 'arrow' %}</button><button class="icon-btn" type="button" aria-label="{{ 'accessibility.scroll_next' | t }}">{% render 'icon', name: 'arrow' %}</button></div></div>
+      <div class="rail">{%- for p in recommendations.products -%}<div>{% render 'product-card', product: p %}</div>{%- endfor -%}</div>
+    </div>
+  {%- endif -%}
+</div>
+{% schema %}
+{"name":"Recommandations","tag":"section","enabled_on":{"templates":["product"]},"settings":[{"type":"text","id":"title","label":"Titre","default":"Vous aimerez aussi"},{"type":"select","id":"intent","label":"Type","default":"related","options":[{"value":"related","label":"Produits similaires (automatique)"},{"value":"complementary","label":"Produits complémentaires (app Search & Discovery)"}]},{"type":"range","id":"limit","min":3,"max":10,"step":1,"label":"Nombre","default":6}],"presets":[{"name":"Recommandations"}]}
+{% endschema %}

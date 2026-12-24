@@ -1,0 +1,19 @@
+{%- doc -%} Contenu du panier latéral. {%- enddoc -%}
+{%- if cart == empty -%}
+  <div class="drawer__body empty">
+    <p class="lead">{{ 'cart.empty' | t }}</p>
+    <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+  </div>
+{%- else -%}
+  <div class="drawer__body">
+    {% render 'free-shipping' %}
+    <p class="notice notice--error" data-cart-error role="alert" hidden></p>
+    <ul>{%- for item in cart.items -%}<li>{% render 'cart-line', item: item, line: forloop.index %}</li>{%- endfor -%}</ul>
+    <div class="upsell" data-upsell="{{ cart.items.first.product_id }}"></div>
+  </div>
+  <div class="drawer__foot">
+    {% render 'cart-totals' %}
+    <form action="{{ routes.cart_url }}" method="post"><button class="btn btn--primary btn--full" name="checkout">{% render 'icon', name: 'lock' %} {{ 'cart.checkout' | t }}</button></form>
+    <a class="btn btn--ghost btn--full" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+  </div>
+{%- endif -%}

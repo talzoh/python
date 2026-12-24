@@ -1,0 +1,10 @@
+<div class="wrap page faq">
+  <div class="page-head"><h1>{{ page.title | escape }}</h1>{%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}</div>
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'heading' -%}<h2 {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</h2>
+    {%- else -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }} {% render 'icon', name: 'chevron' %}</summary><div class="rte">{{ block.settings.text }}</div></details>{%- endif -%}
+  {%- endfor -%}
+</div>
+{% schema %}
+{"name":"FAQ","tag":"section","settings":[],"blocks":[{"type":"heading","name":"Rubrique","settings":[{"type":"text","id":"title","label":"Titre","default":"Commande"}]},{"type":"question","name":"Question","settings":[{"type":"text","id":"title","label":"Question"},{"type":"richtext","id":"text","label":"Réponse"}]}],"presets":[{"name":"FAQ"}]}
+{% endschema %}

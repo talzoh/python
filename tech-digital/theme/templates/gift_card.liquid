@@ -1,0 +1,8 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{{ 'gift.title' | t }} | {{ shop.name }}</title>{% render 'css-variables' %}{{ 'theme.css' | asset_url | stylesheet_tag }}</head>
+  <body><main class="wrap fof">{% render 'logo' %}<h1>{{ 'gift.title' | t }}</h1><p class="h1">{{ gift_card.balance | money }}</p>
+    {%- if gift_card.expired or gift_card.enabled == false -%}<p class="notice notice--error">{{ 'gift.expired' | t }}</p>{%- endif -%}
+    <p>{{ 'gift.code' | t }} : <strong>{{ gift_card.code | format_code }}</strong></p><a class="btn btn--primary" href="{{ shop.url }}">{{ 'gift.use' | t }}</a></main></body>
+</html>

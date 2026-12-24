@@ -1,0 +1,136 @@
+{
+ "general": {
+  "page": "Page {{ page }}",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "home": "Accueil",
+  "back_home": "Retour à l’accueil",
+  "view_all": "Tout voir",
+  "read": "Lire l’article"
+ },
+ "accessibility": {
+  "skip": "Aller au contenu",
+  "menu": "Menu",
+  "close": "Fermer",
+  "cart": "Panier",
+  "search": "Rechercher",
+  "account": "Compte client",
+  "pagination": "Pagination",
+  "breadcrumb": "Fil d’Ariane",
+  "gallery": "Galerie du produit",
+  "show_image": "Afficher l’image {{ n }}",
+  "scroll_prev": "Produits précédents",
+  "scroll_next": "Produits suivants",
+  "stars": "{{ n }} étoiles sur 5"
+ },
+ "product": {
+  "price": "Prix",
+  "reference_price": "Prix de référence",
+  "price_pending": "Prix bientôt annoncé",
+  "from": "Dès",
+  "sold_out": "Épuisé",
+  "unavailable": "Indisponible",
+  "soon": "Bientôt disponible",
+  "add": "Ajouter au panier",
+  "choose": "Choisir une option",
+  "view": "Voir le produit",
+  "quantity": "Quantité",
+  "increase": "Augmenter la quantité",
+  "decrease": "Diminuer la quantité",
+  "in_stock": "En stock",
+  "low_stock": "Plus que {{ count }} en stock",
+  "backorder": "Disponible sur commande",
+  "tax_included": "TVA incluse.",
+  "shipping_html": "<a href=\"{{ link }}\">Frais de livraison</a> calculés au paiement.",
+  "shipping_plain": "Frais de livraison calculés au paiement.",
+  "rating": "Note de {{ rating }} sur {{ max }}, {{ count }} avis",
+  "related": "Vous aimerez aussi",
+  "complementary": "À associer"
+ },
+ "cart": {
+  "title": "Votre panier",
+  "empty": "Votre panier est vide.",
+  "continue": "Explorer la boutique",
+  "subtotal": "Sous-total",
+  "discounts": "Remises",
+  "checkout": "Passer au paiement",
+  "view": "Voir le panier",
+  "remove": "Supprimer",
+  "update": "Mettre à jour",
+  "note": "Instructions pour la commande",
+  "added": "Produit ajouté au panier",
+  "error": "Une erreur est survenue. Réessayez.",
+  "taxes": "TVA incluse. Livraison et codes promo calculés au paiement.",
+  "taxes_excluded": "Taxes, livraison et codes promo calculés au paiement.",
+  "free_left_html": "Plus que <strong>{{ amount }}</strong> pour la livraison offerte.",
+  "free_done": "La livraison vous est offerte.",
+  "upsell": "Complétez votre équipement"
+ },
+ "collection": {
+  "filters": "Filtrer",
+  "sort": "Trier par",
+  "apply": "Appliquer",
+  "clear": "Tout effacer",
+  "remove_filter": "Retirer le filtre",
+  "min": "Prix minimum",
+  "max": "Prix maximum",
+  "empty": "Aucun produit ne correspond à ces critères.",
+  "soon": "Les produits de cette collection arrivent bientôt.",
+  "count": {
+   "one": "{{ count }} produit",
+   "other": "{{ count }} produits",
+   "many": "{{ count }} produits"
+  },
+  "title": "Toutes nos catégories"
+ },
+ "search": {
+  "title": "Recherche",
+  "placeholder": "Écouteurs, chargeur USB-C, coque…",
+  "results": {
+   "one": "{{ count }} résultat pour « {{ terms }} »",
+   "other": "{{ count }} résultats pour « {{ terms }} »",
+   "many": "{{ count }} résultats pour « {{ terms }} »"
+  },
+  "empty": "Aucun résultat pour « {{ terms }} ». Essayez un terme plus court.",
+  "all": "Voir tous les résultats",
+  "products": "Produits",
+  "others": "Collections et pages"
+ },
+ "form": {
+  "name": "Nom",
+  "first_last": "Prénom et nom",
+  "email": "E-mail",
+  "phone": "Téléphone (facultatif)",
+  "order": "Numéro de commande",
+  "items": "Articles concernés",
+  "items_help": "Laissez vide pour toute la commande.",
+  "subject": "Sujet",
+  "message": "Message",
+  "send": "Envoyer le message",
+  "success": "Message envoyé. Nous vous répondons par e-mail.",
+  "subscribe": "S’inscrire",
+  "subscribed": "Merci, votre inscription est enregistrée.",
+  "withdraw_next": "Continuer",
+  "withdraw_confirm": "Confirmer la rétractation",
+  "withdraw_edit": "Modifier",
+  "withdraw_check": "Vérifiez vos informations avant de confirmer.",
+  "withdraw_success": "Votre demande de rétractation a bien été transmise. Conservez cette page : un accusé de réception vous est adressé par e-mail.",
+  "password": "Mot de passe",
+  "enter": "Entrer"
+ },
+ "footer": {
+  "withdraw": "Renoncer au contrat ici",
+  "payment": "Moyens de paiement acceptés",
+  "cookies": "Gérer les cookies"
+ },
+ "error": {
+  "title": "Cette page est hors ligne.",
+  "text": "Le lien a changé ou n’existe plus. Vos accessoires, eux, sont toujours là."
+ },
+ "gift": {
+  "title": "Votre carte cadeau",
+  "code": "Code",
+  "use": "Utiliser la carte",
+  "expired": "Cette carte n’est plus active."
+ }
+}

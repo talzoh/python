@@ -1,0 +1,107 @@
+{
+ "sections": {
+  "main": {
+   "type": "faq",
+   "blocks": {
+    "b0": {
+     "type": "heading",
+     "settings": {
+      "title": "Avant l’achat"
+     }
+    },
+    "b1": {
+     "type": "question",
+     "settings": {
+      "title": "Comment savoir si un accessoire est compatible avec mon appareil ?",
+      "text": "<p>La compatibilité figure dans les caractéristiques techniques de chaque fiche produit. En cas de doute, <a href=\"/pages/contact\">écrivez-nous</a> avec le modèle exact de votre appareil avant de commander.</p>"
+     }
+    },
+    "b2": {
+     "type": "question",
+     "settings": {
+      "title": "Quel chargeur choisir pour mon téléphone ou mon ordinateur ?",
+      "text": "<p>Vérifiez la puissance maximale acceptée par votre appareil, en watts. Un chargeur USB-C Power Delivery plus puissant ne pose pas de problème : l’appareil ne prend que la puissance dont il a besoin.</p>"
+     }
+    },
+    "b3": {
+     "type": "heading",
+     "settings": {
+      "title": "Commande et paiement"
+     }
+    },
+    "b4": {
+     "type": "question",
+     "settings": {
+      "title": "Quels moyens de paiement acceptez-vous ?",
+      "text": "<p>Les moyens de paiement disponibles sont affichés en bas de chaque page et au moment du paiement.</p>"
+     }
+    },
+    "b5": {
+     "type": "question",
+     "settings": {
+      "title": "Comment utiliser un code promo ?",
+      "text": "<p>Saisissez-le dans le champ prévu lors du paiement. La remise s’affiche avant la validation de la commande.</p>"
+     }
+    },
+    "b6": {
+     "type": "heading",
+     "settings": {
+      "title": "Livraison"
+     }
+    },
+    "b7": {
+     "type": "question",
+     "settings": {
+      "title": "Quels sont les délais et les frais de livraison ?",
+      "text": "<p>Ils dépendent de l’adresse et du mode choisi. Ils sont affichés avant le paiement et détaillés sur la page <a href=\"/pages/livraison\">Livraison</a>.</p>"
+     }
+    },
+    "b8": {
+     "type": "heading",
+     "settings": {
+      "title": "Retours et garantie"
+     }
+    },
+    "b9": {
+     "type": "question",
+     "settings": {
+      "title": "Puis-je changer d’avis ?",
+      "text": "<p>Oui. Vous disposez de 14 jours après réception pour vous rétracter, sans justification. Utilisez le formulaire <a href=\"/pages/retractation\">Renoncer au contrat ici</a>.</p>"
+     }
+    },
+    "b10": {
+     "type": "question",
+     "settings": {
+      "title": "Mon produit présente un défaut, que faire ?",
+      "text": "<p>La garantie légale de conformité s’applique pendant 2 ans. <a href=\"/pages/contact\">Contactez-nous</a> avec votre numéro de commande et une photo ou une vidéo du problème.</p>"
+     }
+    },
+    "b11": {
+     "type": "question",
+     "settings": {
+      "title": "Que faire de mes anciens appareils ?",
+      "text": "<p>Les équipements électriques, piles et batteries ne se jettent pas à la poubelle. Déposez-les dans un point de collecte ou contactez-nous pour connaître les modalités de reprise.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11"
+   ],
+   "settings": {}
+  }
+ },
+ "order": [
+  "main"
+ ]
+}

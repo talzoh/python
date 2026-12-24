@@ -1,0 +1,212 @@
+{
+ "sections": {
+  "hero": {
+   "type": "hero",
+   "settings": {
+    "title": "LA TECHNOLOGIE À PORTÉE DE MAIN.",
+    "text": "Découvrez les accessoires intelligents qui simplifient votre quotidien et améliorent votre expérience digitale.",
+    "button": "EXPLORER LA BOUTIQUE",
+    "link": "shopify://collections/all",
+    "button_2": "DÉCOUVRIR LES NOUVEAUTÉS",
+    "link_2": "shopify://collections/nouveautes"
+   }
+  },
+  "cats": {
+   "type": "category-grid",
+   "blocks": {
+    "b0": {
+     "type": "category",
+     "settings": {
+      "collection": "audio",
+      "title": "Écouteurs et audio",
+      "visual": "audio",
+      "wide": true
+     }
+    },
+    "b1": {
+     "type": "category",
+     "settings": {
+      "collection": "chargeurs-cables",
+      "title": "Chargeurs et câbles",
+      "visual": "charge",
+      "wide": false
+     }
+    },
+    "b2": {
+     "type": "category",
+     "settings": {
+      "collection": "accessoires-smartphone",
+      "title": "Accessoires smartphone",
+      "visual": "phone",
+      "wide": false
+     }
+    },
+    "b3": {
+     "type": "category",
+     "settings": {
+      "collection": "montres-connectees",
+      "title": "Montres connectées",
+      "visual": "watch",
+      "wide": false
+     }
+    },
+    "b4": {
+     "type": "category",
+     "settings": {
+      "collection": "gadgets-intelligents",
+      "title": "Gadgets intelligents",
+      "visual": "gadgets",
+      "wide": false
+     }
+    },
+    "b5": {
+     "type": "category",
+     "settings": {
+      "collection": "accessoires-informatiques",
+      "title": "Accessoires informatiques",
+      "visual": "computer",
+      "wide": true
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5"
+   ],
+   "settings": {
+    "title": "Équipez chaque moment de la journée"
+   }
+  },
+  "best": {
+   "type": "featured-products",
+   "settings": {
+    "collection": "meilleures-ventes",
+    "title": "Meilleures ventes",
+    "text": "",
+    "limit": 8,
+    "button": "Voir toutes les meilleures ventes"
+   }
+  },
+  "kit": {
+   "type": "kit-spotlight",
+   "blocks": {
+    "b0": {
+     "type": "point",
+     "settings": {
+      "title": "Un seul coffret",
+      "text": "L’essentiel pour prendre soin de vos appareils, réuni et rangé au même endroit."
+     }
+    },
+    "b1": {
+     "type": "point",
+     "settings": {
+      "title": "Pour tous vos appareils",
+      "text": "Smartphone, écouteurs, montre, ordinateur : un même réflexe d’entretien."
+     }
+    },
+    "b2": {
+     "type": "point",
+     "settings": {
+      "title": "Prêt à offrir",
+      "text": "Un coffret soigné, à garder sur le bureau ou à glisser dans un sac."
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2"
+   ],
+   "settings": {
+    "product": "tech-care-kit",
+    "title": "TECH CARE KIT",
+    "text": "Vos appareils vous suivent partout. Offrez-leur l’entretien qu’ils méritent.",
+    "button": "Découvrir le kit"
+   }
+  },
+  "why": {
+   "type": "why-us",
+   "blocks": {
+    "b0": {
+     "type": "reason",
+     "settings": {
+      "icon": "select",
+      "title": "Produits sélectionnés avec soin",
+      "text": "Un catalogue volontairement court. Chaque référence doit répondre à un vrai besoin."
+     }
+    },
+    "b1": {
+     "type": "reason",
+     "settings": {
+      "icon": "lock",
+      "title": "Paiement sécurisé",
+      "text": "Vos données bancaires sont chiffrées et ne transitent jamais par nos serveurs."
+     }
+    },
+    "b2": {
+     "type": "reason",
+     "settings": {
+      "icon": "truck",
+      "title": "Livraison annoncée clairement",
+      "text": "Tarifs et délais sont affichés avant le paiement, sans surprise."
+     }
+    },
+    "b3": {
+     "type": "reason",
+     "settings": {
+      "icon": "support",
+      "title": "Service client réactif",
+      "text": "Une question avant ou après l’achat ? Écrivez-nous, une personne vous répond."
+     }
+    },
+    "b4": {
+     "type": "reason",
+     "settings": {
+      "icon": "return",
+      "title": "Garantie et retours",
+      "text": "14 jours pour changer d’avis après réception, et la garantie légale de conformité de 2 ans."
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "settings": {
+    "title": "Pourquoi choisir TECH DIGITAL ?",
+    "text": "La bonne technologie se choisit vite, se comprend vite et dure longtemps."
+   }
+  },
+  "reviews": {
+   "type": "testimonials",
+   "settings": {
+    "title": "Ce que nos clients en disent",
+    "source": ""
+   }
+  },
+  "news": {
+   "type": "newsletter",
+   "settings": {
+    "title": "ENTREZ DANS LE FUTUR DE LA TECHNOLOGIE",
+    "text": "Nouveautés, conseils d’utilisation et ventes privées, directement par e-mail.",
+    "offer": ""
+   }
+  }
+ },
+ "order": [
+  "hero",
+  "cats",
+  "best",
+  "kit",
+  "why",
+  "reviews",
+  "news"
+ ]
+}

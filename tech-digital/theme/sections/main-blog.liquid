@@ -1,0 +1,13 @@
+<div class="wrap" style="padding-bottom:var(--section)">
+  <div class="page-head"><h1>{{ blog.title | escape }}</h1></div>
+  {%- paginate blog.articles by 12 -%}
+    <ul class="posts">{%- for a in blog.articles -%}<li><article><a href="{{ a.url }}">
+      {%- if a.image -%}{{ a.image | image_url: width: 900 | image_tag: widths: '360,600,900', sizes: '(min-width: 900px) 33vw, 100vw', loading: 'lazy', alt: a.image.alt }}{%- endif -%}
+      <time datetime="{{ a.published_at | date: '%Y-%m-%d' }}">{{ a.published_at | time_tag: format: 'date' | strip_html }}</time><h2 style="font-size:1.25rem;margin-top:.4rem">{{ a.title | escape }}</h2></a>
+      <p class="muted" style="margin-top:.5rem">{{ a.excerpt_or_content | strip_html | truncatewords: 26 }}</p></article></li>{%- endfor -%}</ul>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{"name":"Blog","tag":"section","settings":[]}
+{% endschema %}

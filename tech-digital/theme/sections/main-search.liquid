@@ -1,0 +1,22 @@
+<div class="wrap" data-plp="{{ section.id }}" style="padding-bottom:var(--section)">
+  <div class="page-head">
+    <h1>{{ 'search.title' | t }}</h1>
+    <form class="search-form" action="{{ routes.search_url }}" role="search">
+      <label class="visually-hidden" for="page-search">{{ 'accessibility.search' | t }}</label>
+      <input id="page-search" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+      <input type="hidden" name="type" value="product">
+      <button class="btn btn--primary">{{ 'accessibility.search' | t }}</button>
+    </form>
+  </div>
+  <div data-results>
+    {%- if search.performed -%}
+      {%- paginate search.results by 24 -%}
+        {% render 'results', results: search, items: 'search', count: search.results_count, terms: search.terms %}
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Résultats de recherche","tag":"section","settings":[]}
+{% endschema %}

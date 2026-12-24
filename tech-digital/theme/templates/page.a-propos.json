@@ -1,0 +1,34 @@
+{
+ "sections": {
+  "title": {
+   "type": "page-title",
+   "settings": {
+    "title": "Une technologie qui se fait oublier"
+   }
+  },
+  "a": {
+   "type": "story",
+   "settings": {
+    "visual": "cat-audio",
+    "title": "Moins de choix, mieux choisis",
+    "text": "<p>Le marché déborde d’accessoires qui se ressemblent. TECH DIGITAL part de l’inverse : peu de références, des usages clairs, des informations techniques complètes.</p><p>Vous savez ce que vous achetez, pourquoi, et avec quels appareils cela fonctionne.</p>"
+   }
+  },
+  "b": {
+   "type": "story",
+   "settings": {
+    "visual": "cat-computer",
+    "flip": true,
+    "title": "Accessible, sans compromis d’élégance",
+    "text": "<p>Un bon accessoire doit être utile tous les jours et agréable à regarder. C’est le sens de notre signature : Upgrade Your Digital Life.</p>",
+    "button": "EXPLORER LA BOUTIQUE",
+    "link": "shopify://collections/all"
+   }
+  }
+ },
+ "order": [
+  "title",
+  "a",
+  "b"
+ ]
+}

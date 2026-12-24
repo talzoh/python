@@ -1,0 +1,37 @@
+{%- assign p = section.settings.product -%}
+<div class="kit" id="tech-care-kit">
+  <div class="wrap section">
+    <div class="kit__stage" data-reveal>
+      {%- if section.settings.video != blank -%}
+        {{ section.settings.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false }}
+      {%- elsif section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '720,1080,1600,2400', sizes: '100vw', loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'kit.webp' | asset_url }}" width="2000" height="1500" alt="Coffret {{ section.settings.title | escape }}" loading="lazy">
+      {%- endif -%}
+      <div class="kit__intro">
+        <h2 class="kit__title">{{ section.settings.title | escape }}</h2>
+        <div class="kit__buy">
+          <p class="lead">{{ section.settings.text | escape }}</p>
+          {%- if p != blank -%}
+            {% render 'price', product: p %}
+            <a class="btn btn--primary" href="{{ p.url }}">{{ section.settings.button | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="kit__points" style="--n:{{ section.blocks.size | at_most: 4 }}">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 640 | image_tag: widths: '320,640', sizes: '320px', loading: 'lazy' }}{%- endif -%}
+            <h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Produit phare","tag":"section","settings":[{"type":"product","id":"product","label":"Produit","info":"Le prix affiché est celui de la fiche produit."},{"type":"image_picker","id":"image","label":"Image","info":"2400 × 1200 px"},{"type":"video","id":"video","label":"Vidéo"},{"type":"text","id":"title","label":"Titre","default":"TECH CARE KIT"},{"type":"textarea","id":"text","label":"Texte"},{"type":"text","id":"button","label":"Bouton","default":"Découvrir le kit"}],"max_blocks":8,"blocks":[{"type":"point","name":"Composant ou avantage","settings":[{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"title","label":"Titre","default":"Composant"},{"type":"textarea","id":"text","label":"Texte"}]}],"presets":[{"name":"Produit phare"}]}
+{% endschema %}

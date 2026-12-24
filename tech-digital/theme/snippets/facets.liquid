@@ -1,0 +1,27 @@
+{%- doc -%}
+  Filtres natifs Shopify (app Search & Discovery).
+  @param {object} results - collection ou search
+{%- enddoc -%}
+<details class="filters" open>
+  <summary>{% render 'icon', name: 'filter' %} {{ 'collection.filters' | t }}</summary>
+  <div class="filters__in">
+    {%- for filter in results.filters -%}
+      {%- if filter.type == 'price_range' -%}
+        <fieldset class="filter"><legend class="label" style="float:left;width:100%">{{ filter.label | escape }} ({{ cart.currency.symbol }})</legend>
+          <div class="filter__price" style="clear:both;padding-top:.5rem">
+            <input form="facets" class="input" id="f-min" type="number" inputmode="decimal" min="0" step="0.01" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100.0 }}{% endif %}" placeholder="0" aria-label="{{ 'collection.min' | t }}">
+            <input form="facets" class="input" id="f-max" type="number" inputmode="decimal" min="0" step="0.01" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100.0 }}{% endif %}" placeholder="{{ filter.range_max | divided_by: 100.0 | ceil }}" aria-label="{{ 'collection.max' | t }}">
+          </div></fieldset>
+      {%- elsif filter.type == 'list' or filter.type == 'boolean' -%}
+        {%- assign fi = forloop.index -%}
+        <fieldset class="filter"><legend class="label" style="float:left;width:100%">{{ filter.label | escape }}</legend>
+          <ul style="clear:both;padding-top:.25rem">
+            {%- for v in filter.values -%}
+              <li><label{% if v.count == 0 and v.active == false %} class="off"{% endif %}><input form="facets" type="checkbox" id="f-{{ fi }}-{{ forloop.index }}" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}> <span>{{ v.label | escape }} <span class="muted">({{ v.count }})</span></span></label></li>
+            {%- endfor -%}
+          </ul></fieldset>
+      {%- endif -%}
+    {%- endfor -%}
+    <noscript><button form="facets" class="btn btn--primary">{{ 'collection.apply' | t }}</button></noscript>
+  </div>
+</details>

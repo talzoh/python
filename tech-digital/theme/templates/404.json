@@ -1,0 +1,21 @@
+{
+ "sections": {
+  "main": {
+   "type": "main-404",
+   "settings": {}
+  },
+  "best": {
+   "type": "featured-products",
+   "settings": {
+    "collection": "meilleures-ventes",
+    "title": "Meilleures ventes",
+    "limit": 8,
+    "button": ""
+   }
+  }
+ },
+ "order": [
+  "main",
+  "best"
+ ]
+}

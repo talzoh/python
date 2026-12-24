@@ -1,0 +1,32 @@
+[
+ {"name":"theme_info","theme_name":"Tech Digital","theme_version":"1.0.0","theme_author":"TECH DIGITAL","theme_documentation_url":"https://github.com/talzoh/python","theme_support_url":"https://github.com/talzoh/python"},
+ {"name":"Marque","settings":[
+  {"type":"text","id":"storefront_name","label":"Nom affiché","default":"TECH DIGITAL"},
+  {"type":"image_picker","id":"logo","label":"Logo","info":"Vide : le nom est composé en typographie de marque."},
+  {"type":"image_picker","id":"favicon","label":"Favicon"}]},
+ {"name":"Couleurs","settings":[
+  {"type":"color","id":"color_bg","label":"Fond","default":"#080B12"},
+  {"type":"color","id":"color_surface","label":"Surface","default":"#0F1523"},
+  {"type":"color","id":"color_surface_2","label":"Surface claire","default":"#18213A"},
+  {"type":"color","id":"color_text","label":"Texte","default":"#FFFFFF"},
+  {"type":"color","id":"color_muted","label":"Texte secondaire","default":"#A9B4C8"},
+  {"type":"color","id":"color_accent","label":"Bleu électrique (boutons)","default":"#1769FF"},
+  {"type":"color","id":"color_bright","label":"Bleu lumineux (liens, détails)","default":"#00A3FF"}]},
+ {"name":"Typographie","settings":[
+  {"type":"checkbox","id":"brand_fonts","label":"Utiliser la typographie de marque (Archivo)","default":true},
+  {"type":"font_picker","id":"font_heading","label":"Titres (si décoché)","default":"archivo_n7"},
+  {"type":"font_picker","id":"font_body","label":"Texte (si décoché)","default":"archivo_n4"}]},
+ {"name":"Mise en page","settings":[
+  {"type":"range","id":"page_width","min":1100,"max":1600,"step":20,"unit":"px","label":"Largeur maximale","default":1360},
+  {"type":"range","id":"radius","min":0,"max":24,"step":2,"unit":"px","label":"Arrondi","default":14}]},
+ {"name":"Panier","settings":[
+  {"type":"checkbox","id":"cart_drawer","label":"Ouvrir le panier latéral après un ajout","default":true},
+  {"type":"number","id":"free_shipping","label":"Seuil de livraison offerte (€)","info":"Laissez vide si vous ne proposez pas la livraison offerte. Doit correspondre à vos tarifs dans Paramètres > Expédition."}]},
+ {"name":"Contact et réseaux","settings":[
+  {"type":"text","id":"contact_email","label":"E-mail du service client"},
+  {"type":"text","id":"contact_phone","label":"Téléphone"},
+  {"type":"url","id":"social_instagram","label":"Instagram"},
+  {"type":"url","id":"social_facebook","label":"Facebook"},
+  {"type":"url","id":"social_tiktok","label":"TikTok"},
+  {"type":"url","id":"social_youtube","label":"YouTube"}]}
+]

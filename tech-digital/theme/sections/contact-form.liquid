@@ -1,0 +1,28 @@
+<div class="wrap">
+  <div class="page-head"><h1>{{ page.title | escape }}</h1></div>
+</div>
+<div class="wrap page--split">
+  <div>
+    <div class="rte lead">{{ page.content }}</div>
+    <ul class="contact-list">
+      {%- if settings.contact_email != blank -%}<li>{% render 'icon', name: 'support' %}<a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>{%- endif -%}
+      {%- if settings.contact_phone != blank -%}<li>{% render 'icon', name: 'support' %}<a href="tel:{{ settings.contact_phone | remove: ' ' }}">{{ settings.contact_phone }}</a></li>{%- endif -%}
+      {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: 'select' %}<div><strong>{{ block.settings.title | escape }}</strong><div class="muted">{{ block.settings.text }}</div></div></li>{%- endfor -%}
+    </ul>
+  </div>
+  {%- form 'contact', class: 'form', id: 'contact-form' -%}
+    {%- if form.posted_successfully? -%}<p class="notice" role="status">{{ 'form.success' | t }}</p>{%- endif -%}
+    {%- if form.errors -%}<div class="notice notice--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="form__row">
+      <div class="field"><label for="c-name">{{ 'form.name' | t }}</label><input class="input" id="c-name" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}" required></div>
+      <div class="field"><label for="c-email">{{ 'form.email' | t }}</label><input class="input" id="c-email" type="email" name="contact[email]" autocomplete="email" value="{{ form.email | escape }}" required></div>
+    </div>
+    {%- assign subjects = section.settings.subjects | newline_to_br | split: '<br />' -%}
+    {%- if section.settings.subjects != blank -%}<div class="field"><label for="c-subject">{{ 'form.subject' | t }}</label><select class="input" id="c-subject" name="contact[sujet]">{%- for s in subjects -%}<option>{{ s | strip | escape }}</option>{%- endfor -%}</select></div>{%- endif -%}
+    <div class="field"><label for="c-msg">{{ 'form.message' | t }}</label><textarea class="input" id="c-msg" name="contact[body]" required>{{ form.body | escape }}</textarea></div>
+    <div><button class="btn btn--primary">{{ 'form.send' | t }}</button></div>
+  {%- endform -%}
+</div>
+{% schema %}
+{"name":"Contact","tag":"section","enabled_on":{"templates":["page"]},"settings":[{"type":"textarea","id":"subjects","label":"Sujets (un par ligne)"}],"blocks":[{"type":"info","name":"Information","settings":[{"type":"text","id":"title","label":"Titre"},{"type":"richtext","id":"text","label":"Texte"}]}]}
+{% endschema %}

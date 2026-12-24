@@ -1,0 +1,27 @@
+{%- doc -%}
+  @param {line_item} item - Ligne du panier
+  @param {number} line - Position (à partir de 1)
+{%- enddoc -%}
+<div class="line">
+  <a class="line__img" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', sizes: '88px' }}{%- endif -%}
+  </a>
+  <div class="line__info">
+    <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+    {%- unless item.product.has_only_default_variant -%}<small>{{ item.variant.title | escape }}</small>{%- endunless -%}
+    {%- for p in item.properties -%}{%- assign first = p.first | slice: 0 -%}{%- if first != '_' and p.last != blank -%}<small>{{ p.first }} : {{ p.last }}</small>{%- endif -%}{%- endfor -%}
+    <div class="price">
+      <span class="price__now">{{ item.final_line_price | money }}</span>
+      {%- if item.original_line_price > item.final_line_price -%}<s class="price__was">{{ item.original_line_price | money }}</s>{%- endif -%}
+    </div>
+    {%- for a in item.line_level_discount_allocations -%}<small>{{ a.discount_application.title | escape }}</small>{%- endfor -%}
+    <div class="line__row">
+      <div class="qty">
+        <button type="button" data-step="-1" aria-label="{{ 'product.decrease' | t }}">{% render 'icon', name: 'minus' %}</button>
+        <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-line="{{ line }}" aria-label="{{ 'product.quantity' | t }} : {{ item.product.title | escape }}">
+        <button type="button" data-step="1" aria-label="{{ 'product.increase' | t }}">{% render 'icon', name: 'plus' %}</button>
+      </div>
+      <a class="remove" href="{{ item.url_to_remove }}" data-remove="{{ line }}" aria-label="{{ 'cart.remove' | t }} : {{ item.product.title | escape }}">{{ 'cart.remove' | t }}</a>
+    </div>
+  </div>
+</div>

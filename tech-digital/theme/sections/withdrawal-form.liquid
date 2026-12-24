@@ -1,0 +1,30 @@
+<div class="wrap page">
+  <div class="page-head"><h1>{{ page.title | escape }}</h1><div class="rte">{{ page.content }}</div></div>
+  {%- form 'contact', class: 'form', id: 'withdrawal-form', data-withdraw: '' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="notice" role="status">{{ 'form.withdraw_success' | t }}</p>
+    {%- else -%}
+      {%- if form.errors -%}<div class="notice notice--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <input type="hidden" name="contact[type]" value="RÉTRACTATION">
+      <div class="form" data-step-panel>
+        <div class="form__row">
+          <div class="field"><label for="w-name">{{ 'form.first_last' | t }}</label><input class="input" id="w-name" name="contact[name]" autocomplete="name" value="{{ customer.name | escape }}" required></div>
+          <div class="field"><label for="w-email">{{ 'form.email' | t }}</label><input class="input" id="w-email" type="email" name="contact[email]" autocomplete="email" value="{{ customer.email | escape }}" required></div>
+        </div>
+        <div class="field"><label for="w-order">{{ 'form.order' | t }}</label><input class="input" id="w-order" name="contact[commande]" required></div>
+        <div class="field"><label for="w-items">{{ 'form.items' | t }}</label><textarea class="input" id="w-items" name="contact[articles]" aria-describedby="w-help" style="min-height:5rem"></textarea><small id="w-help">{{ 'form.items_help' | t }}</small></div>
+        <div><button class="btn btn--primary" type="button" data-next hidden>{{ 'form.withdraw_next' | t }}</button></div>
+      </div>
+      <div class="form" data-step-panel>
+        <h2 tabindex="-1" style="font-size:1.35rem">{{ 'form.withdraw_check' | t }}</h2>
+        <dl class="specs" data-recap></dl>
+        <input type="hidden" name="contact[body]" value="{{ section.settings.statement | escape }}">
+        <p>{{ section.settings.statement | escape }}</p>
+        <div class="hero__cta" style="display:flex;flex-wrap:wrap"><button class="btn btn--primary" type="submit">{{ 'form.withdraw_confirm' | t }}</button><button class="btn btn--ghost" type="button" data-back>{{ 'form.withdraw_edit' | t }}</button></div>
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+</div>
+{% schema %}
+{"name":"Rétractation en ligne","tag":"section","enabled_on":{"templates":["page"]},"settings":[{"type":"textarea","id":"statement","label":"Déclaration","default":"Je vous notifie ma rétractation du contrat portant sur la commande et les articles indiqués."},{"type":"paragraph","content":"Vous devez envoyer sans délai un accusé de réception par e-mail (date et heure incluses). Automatisez-le avec votre messagerie ou une app dédiée."}]}
+{% endschema %}

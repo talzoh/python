@@ -1,0 +1,16 @@
+{%- if section.blocks.size > 0 -%}
+<div class="announce">
+  <div class="wrap">
+    <ul>
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{%- else -%}{{ block.settings.text | escape }}{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{"name":"Barre d'annonces","enabled_on":{"groups":["header"]},"max_blocks":3,"settings":[{"type":"paragraph","content":"Sur mobile, seul le premier message s'affiche. N'annoncez que des conditions réellement appliquées."}],"blocks":[{"type":"item","name":"Message","settings":[{"type":"text","id":"text","label":"Texte","default":"Paiement sécurisé"},{"type":"url","id":"link","label":"Lien"}]}],"presets":[{"name":"Barre d'annonces","blocks":[{"type":"item"}]}]}
+{% endschema %}

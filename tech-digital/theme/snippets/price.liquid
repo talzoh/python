@@ -1,0 +1,31 @@
+{%- doc -%}
+  Prix. Un prix à 0 signifie « non renseigné » : l'achat est bloqué.
+  @param {product} product - Produit
+  @param {variant} [variant] - Variante affichée
+{%- enddoc -%}
+{%- liquid
+  assign price = product.price
+  assign compare = product.compare_at_price
+  if variant
+    assign price = variant.price
+    assign compare = variant.compare_at_price
+  endif
+-%}
+<div class="price{% if compare > price %} price--sale{% endif %}">
+  {%- if price == 0 -%}
+    <span class="price__now">{{ 'product.price_pending' | t }}</span>
+  {%- else -%}
+    <span class="visually-hidden">{{ 'product.price' | t }}</span>
+    <span class="price__now">
+      {%- if variant == blank and product.price_varies %}{{ 'product.from' | t }} {% endif -%}
+      {{ price | money }}
+    </span>
+    {%- if compare > price -%}
+      <span class="visually-hidden">{{ 'product.reference_price' | t }}</span>
+      <s class="price__was">{{ compare | money }}</s>
+    {%- endif -%}
+    {%- if variant.unit_price -%}
+      <small class="price__unit">{{ variant.unit_price | unit_price_with_measurement: variant.unit_price_measurement }}</small>
+    {%- endif -%}
+  {%- endif -%}
+</div>

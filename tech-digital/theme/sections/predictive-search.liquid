@@ -1,0 +1,32 @@
+<div data-inner>
+  {%- if predictive_search.performed -%}
+    {%- assign r = predictive_search.resources -%}
+    {%- assign total = r.products.size | plus: r.collections.size | plus: r.pages.size -%}
+    <div class="suggest">
+      {%- if total == 0 -%}<p class="muted">{{ 'search.empty' | t: terms: predictive_search.terms }}</p>{%- endif -%}
+      {%- if r.products.size > 0 -%}
+        <div><h3>{{ 'search.products' | t }}</h3>
+          <ul class="suggest__list">
+            {%- for product in r.products -%}
+              <li><a href="{{ product.url }}">
+                {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 160 | image_tag: alt: '', sizes: '64px' }}{%- endif -%}
+                <span>{{ product.title | escape }}{% render 'price', product: product %}</span></a></li>
+            {%- endfor -%}
+          </ul></div>
+      {%- endif -%}
+      {%- if r.collections.size > 0 or r.pages.size > 0 -%}
+        <div><h3>{{ 'search.others' | t }}</h3>
+          <ul class="suggest__list">
+            {%- for c in r.collections -%}<li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>{%- endfor -%}
+            {%- for p in r.pages -%}<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>{%- endfor -%}
+          </ul></div>
+      {%- endif -%}
+      {%- if r.products.size > 0 -%}
+        <a class="link" href="{{ routes.search_url }}?type=product&q={{ predictive_search.terms | url_encode }}">{{ 'search.all' | t }} {% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+{% schema %}
+{"name":"Suggestions de recherche","settings":[]}
+{% endschema %}

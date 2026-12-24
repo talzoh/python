@@ -1,0 +1,38 @@
+{%- liquid
+  assign img = section.settings.image
+  assign mob = section.settings.image_mobile
+-%}
+<div class="hero">
+  <div class="hero__media">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false, image_size: '1920x' }}
+    {%- else -%}
+      <picture>
+        {%- if mob != blank -%}
+          <source media="(max-width:799px)" srcset="{{ mob | image_url: width: 640 }} 640w, {{ mob | image_url: width: 1080 }} 1080w" sizes="100vw">
+        {%- elsif img == blank -%}
+          <source media="(max-width:799px)" srcset="{{ 'hero-mobile.webp' | asset_url }}">
+        {%- endif -%}
+        {%- if img != blank -%}
+          {{ img | image_url: width: 2880 | image_tag: widths: '960,1440,1920,2560,2880', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: img.alt }}
+        {%- else -%}
+          <img src="{{ 'hero.webp' | asset_url }}" width="2560" height="1300" alt="{{ section.settings.image_alt | escape }}" fetchpriority="high">
+        {%- endif -%}
+      </picture>
+    {%- endif -%}
+  </div>
+  <div class="wrap hero__text">
+    <h1>{{ section.settings.title | escape }}</h1>
+    <p class="lead">{{ section.settings.text | escape }}</p>
+    <div class="hero__cta">
+      {%- if section.settings.button != blank -%}<a class="btn btn--primary" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+      {%- if section.settings.button_2 != blank -%}<a class="btn btn--ghost" href="{{ section.settings.link_2 | default: routes.all_products_collection_url }}">{{ section.settings.button_2 | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{"name":"Bannière immersive","tag":"section","settings":[
+{"type":"image_picker","id":"image","label":"Image (ordinateur)","info":"2880 × 1460 px, sujet à droite. Vide : visuel 3D de marque."},{"type":"image_picker","id":"image_mobile","label":"Image (mobile)","info":"1080 × 1500 px"},{"type":"video","id":"video","label":"Vidéo de fond"},{"type":"text","id":"image_alt","label":"Description du visuel par défaut","default":"Smartphone, écouteurs sans fil, casque, montre connectée et chargeur"},
+{"type":"text","id":"title","label":"Titre","default":"LA TECHNOLOGIE À PORTÉE DE MAIN."},{"type":"textarea","id":"text","label":"Texte","default":"Découvrez les accessoires intelligents qui simplifient votre quotidien et améliorent votre expérience digitale."},
+{"type":"text","id":"button","label":"Bouton principal","default":"EXPLORER LA BOUTIQUE"},{"type":"url","id":"link","label":"Lien"},{"type":"text","id":"button_2","label":"Bouton secondaire","default":"DÉCOUVRIR LES NOUVEAUTÉS"},{"type":"url","id":"link_2","label":"Lien"}],"presets":[{"name":"Bannière immersive"}]}
+{% endschema %}

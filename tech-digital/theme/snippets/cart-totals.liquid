@@ -1,0 +1,6 @@
+{%- doc -%} Remises et sous-total. {%- enddoc -%}
+{%- for d in cart.cart_level_discount_applications -%}
+  <div class="sum sum--minor"><span>{{ d.title | escape }}</span><span>−{{ d.total_allocated_amount | money }}</span></div>
+{%- endfor -%}
+<div class="sum"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+<small class="muted">{%- if cart.taxes_included -%}{{ 'cart.taxes' | t }}{%- else -%}{{ 'cart.taxes_excluded' | t }}{%- endif -%}</small>

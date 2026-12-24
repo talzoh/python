@@ -1,0 +1,16 @@
+<div class="wrap" data-plp="{{ section.id }}" style="padding-bottom:var(--section)">
+  {% render 'breadcrumbs' %}
+  <div class="page-head" style="padding-top:1rem">
+    <h1>{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}
+  </div>
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div data-results>
+      {% render 'results', results: collection, items: 'collection', count: collection.products_count %}
+      {% render 'pagination', paginate: paginate %}
+    </div>
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{"name":"Collection","tag":"section","settings":[{"type":"range","id":"per_page","min":12,"max":48,"step":3,"label":"Produits par page","default":24}]}
+{% endschema %}

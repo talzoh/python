@@ -1,0 +1,48 @@
+{%- doc -%}
+  @param {product} product - Produit
+  @param {boolean} [eager] - Chargement prioritaire de l'image
+{%- enddoc -%}
+{%- liquid
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign first = product.selected_or_first_available_variant
+-%}
+<article class="card">
+  <div class="card__media">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: widths: '240,360,480,640,900', sizes: '(min-width: 1100px) 320px, (min-width: 700px) 33vw, 72vw', loading: loading, class: 'card__img', alt: product.featured_media.alt }}
+      {%- if product.media[1] and product.media[1].media_type == 'image' -%}
+        {{ product.media[1] | image_url: width: 640 | image_tag: widths: '240,360,480,640', sizes: '(min-width: 1100px) 320px, 33vw', loading: 'lazy', class: 'card__img card__img--alt', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'card__img placeholder' }}
+    {%- endif -%}
+    {%- if product.available == false -%}
+      <span class="badge badge--muted">{{ 'product.sold_out' | t }}</span>
+    {%- elsif product.compare_at_price > product.price and product.price > 0 -%}
+      {%- assign off = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+      <span class="badge">−{{ off }} %</span>
+    {%- endif -%}
+  </div>
+  <div class="card__body">
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {% render 'rating', product: product %}
+    {% render 'price', product: product %}
+  </div>
+  <div class="card__action">
+    {%- if product.available and product.price > 0 and product.has_only_default_variant -%}
+      {%- form 'product', product, id: null, class: 'card__form', data-product-form: '' -%}
+        <input type="hidden" name="id" value="{{ first.id }}">
+        <button class="btn btn--ghost btn--full" type="submit" name="add">
+          {{ 'product.add' | t }}<span class="visually-hidden"> : {{ product.title | escape }}</span>
+        </button>
+      {%- endform -%}
+    {%- else -%}
+      <a class="btn btn--ghost btn--full" href="{{ product.url }}" aria-label="{{ 'product.view' | t }} : {{ product.title | escape }}">
+        {%- if product.available and product.price > 0 %}{{ 'product.choose' | t }}{% else %}{{ 'product.view' | t }}{% endif -%}
+      </a>
+    {%- endif -%}
+  </div>
+</article>

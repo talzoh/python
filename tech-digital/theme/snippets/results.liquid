@@ -1,0 +1,38 @@
+{%- doc -%}
+  Grille de résultats partagée par les collections et la recherche.
+  @param {object} results - collection ou search
+  @param {string} items - 'collection' ou 'search'
+  @param {number} count - Nombre de produits
+  @param {string} [terms] - Termes recherchés
+{%- enddoc -%}
+{%- assign sort_by = results.sort_by | default: results.default_sort_by -%}
+<form id="facets" data-facets>
+  {%- if items == 'search' -%}<input type="hidden" name="q" value="{{ terms | escape }}"><input type="hidden" name="type" value="product">{%- endif -%}
+</form>
+  <div class="tools">
+    <p data-results-count>{%- if items == 'search' -%}{{ 'search.results' | t: count: count, terms: terms }}{%- else -%}{{ 'collection.count' | t: count: count }}{%- endif -%}</p>
+    <label><span class="muted">{{ 'collection.sort' | t }}</span>
+      <select id="sort-by" name="sort_by" form="facets">{%- for o in results.sort_options -%}<option value="{{ o.value }}"{% if o.value == sort_by %} selected{% endif %}>{{ o.name | escape }}</option>{%- endfor -%}</select></label>
+  </div>
+  <div class="plp{% if results.filters.size > 0 %} plp--filters{% endif %}">
+    {%- if results.filters.size > 0 -%}<div>{% render 'facets', results: results %}</div>{%- endif -%}
+    <div>
+      {%- capture chips -%}
+        {%- for filter in results.filters -%}
+          {%- for v in filter.active_values -%}<li><a href="{{ v.url_to_remove }}" aria-label="{{ 'collection.remove_filter' | t }} : {{ v.label | escape }}">{{ v.label | escape }} {% render 'icon', name: 'close' %}</a></li>{%- endfor -%}
+          {%- if filter.type == 'price_range' -%}{%- if filter.min_value.value or filter.max_value.value -%}<li><a href="{{ filter.url_to_remove }}">{{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }} {% render 'icon', name: 'close' %}</a></li>{%- endif -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if chips != blank -%}<ul class="chips">{{ chips }}</ul>{%- endif -%}
+      {%- if count == 0 -%}
+        <div class="empty"><p class="lead">
+          {%- if items == 'search' -%}{{ 'search.empty' | t: terms: terms }}{%- elsif results.all_products_count == 0 -%}{{ 'collection.soon' | t }}{%- else -%}{{ 'collection.empty' | t }}{%- endif -%}</p>
+          <a class="btn btn--ghost" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
+      {%- endif -%}
+      {%- if items == 'collection' -%}
+        <ul class="grid">{%- for product in results.products -%}<li>{%- if forloop.index < 5 -%}{% render 'product-card', product: product, eager: true %}{%- else -%}{% render 'product-card', product: product %}{%- endif -%}</li>{%- endfor -%}</ul>
+      {%- else -%}
+        <ul class="grid">{%- for product in results.results -%}{%- if product.object_type == 'product' -%}<li>{% render 'product-card', product: product %}</li>{%- endif -%}{%- endfor -%}</ul>
+      {%- endif -%}
+    </div>
+  </div>

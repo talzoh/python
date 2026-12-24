@@ -1,0 +1,6 @@
+{%- doc -%} Logo : image des réglages, sinon logotype typographique. {%- enddoc -%}
+{%- if settings.logo != blank -%}
+  {{ settings.logo | image_url: width: 480 | image_tag: class: 'logo__img', alt: shop.name, loading: 'eager', style: 'width:auto' }}
+{%- else -%}
+  <span class="logo">{{ settings.storefront_name | default: shop.name | escape }}</span>
+{%- endif -%}
