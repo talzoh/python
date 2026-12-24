@@ -45,7 +45,8 @@
   "shipping_plain": "Shipping calculated at checkout.",
   "rating": "Rated {{ rating }} out of {{ max }}, {{ count }} reviews",
   "related": "You may also like",
-  "complementary": "Pairs well with"
+  "complementary": "Pairs well with",
+  "buy_now": "Buy it now"
  },
  "cart": {
   "title": "Your cart",
@@ -80,7 +81,8 @@
    "one": "{{ count }} product",
    "other": "{{ count }} products"
   },
-  "title": "All categories"
+  "title": "All categories",
+  "all": "Shop all"
  },
  "search": {
   "title": "Search",

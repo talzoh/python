@@ -11,7 +11,7 @@
 {%- else %}
   <meta property="og:image" content="https:{{ 'hero.webp' | asset_url }}">
 {%- endif %}
-{%- if request.page_type == 'product' %}
+{%- if request.page_type == 'product' and product.price > 0 %}
   <meta property="product:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
   <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif %}

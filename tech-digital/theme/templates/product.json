@@ -27,7 +27,7 @@
     "b5": {
      "type": "buy",
      "settings": {
-      "dynamic": true
+      "buy_now": "theme"
      }
     },
     "b6": {

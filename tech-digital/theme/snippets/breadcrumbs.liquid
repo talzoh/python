@@ -15,6 +15,9 @@
     assign last = product.title
   elsif collection
     assign last = collection.title
+    if collection.handle == 'all' and collection.id == nil
+      assign last = 'collection.all' | t
+    endif
     assign parent = blank
   endif
 -%}

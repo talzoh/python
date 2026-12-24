@@ -1,7 +1,7 @@
 <div class="wrap" data-plp="{{ section.id }}" style="padding-bottom:var(--section)">
   {% render 'breadcrumbs' %}
   <div class="page-head" style="padding-top:1rem">
-    <h1>{{ collection.title | escape }}</h1>
+    <h1>{%- if collection.handle == 'all' and collection.id == nil -%}{{ 'collection.all' | t }}{%- else -%}{{ collection.title | escape }}{%- endif -%}</h1>
     {%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}
   </div>
   {%- paginate collection.products by section.settings.per_page -%}

@@ -61,7 +61,7 @@
   }
   document.addEventListener('submit', async (e) => {
     const form = e.target.closest('form[action*="/cart/add"]');
-    if (!form || !window.theme.drawer) return;
+    if (!form || (!window.theme.drawer && !e.submitter?.matches('[data-buy-now]'))) return;
     e.preventDefault();
     const btn = e.submitter || $('[type=submit]', form);
     const error = $('[data-form-error]', form);
@@ -71,6 +71,7 @@
       const data = new FormData(form);
       data.append('sections', 'cart-drawer');
       const json = await post(routes.add, data);
+      if (btn.matches('[data-buy-now]')) { location.href = `${routes.cart.replace(/\/cart$/, '')}/checkout`; return; }
       renderCart(json.sections['cart-drawer']);
       open('cart-drawer');
       upsell();
@@ -189,7 +190,7 @@
       } finally { info.classList.remove('is-busy'); }
     });
     const bar = $('.sticky-buy');
-    const buy = $('.buy', product);
+    const buy = $('[data-dyn="buy"]', product); // conteneur conservé quand la variante change
     if (bar && buy) new IntersectionObserver(([x]) => bar.classList.toggle('is-visible', !x.isIntersecting && x.boundingClientRect.top < 0)).observe(buy);
     $('[data-sticky-add]')?.addEventListener('click', () => $('.buy [name=add]', product)?.click());
   }

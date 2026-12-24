@@ -45,7 +45,8 @@
   "shipping_plain": "Frais de livraison calculés au paiement.",
   "rating": "Note de {{ rating }} sur {{ max }}, {{ count }} avis",
   "related": "Vous aimerez aussi",
-  "complementary": "À associer"
+  "complementary": "À associer",
+  "buy_now": "Acheter maintenant"
  },
  "cart": {
   "title": "Votre panier",
@@ -81,7 +82,8 @@
    "other": "{{ count }} produits",
    "many": "{{ count }} produits"
   },
-  "title": "Toutes nos catégories"
+  "title": "Toutes nos catégories",
+  "all": "Toute la boutique"
  },
  "search": {
   "title": "Recherche",
