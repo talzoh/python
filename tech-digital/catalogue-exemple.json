@@ -1,0 +1,799 @@
+{
+ "p0": {
+  "title": "TECH CARE KIT",
+  "handle": "tech-care-kit",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Kit d’entretien",
+  "tags": [
+   "produit-phare"
+  ],
+  "descriptionHtml": "<p>Vos appareils vous suivent partout. Offrez-leur l’entretien qu’ils méritent, avec un coffret pensé pour rester à portée de main.</p><ul><li>Un seul coffret pour tous vos appareils</li><li>Facile à ranger sur un bureau ou dans un sac</li><li>Une idée cadeau utile</li></ul>",
+  "seo": {
+   "title": "TECH CARE KIT",
+   "description": "L’entretien de vos appareils, réuni dans un seul coffret. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869887308",
+   "gid://shopify/Collection/706869985612"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "0",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "L’entretien de vos appareils, réuni dans un seul coffret."
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-kit.webp",
+    "alt": "TECH CARE KIT",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p1": {
+  "title": "Écouteurs sans fil",
+  "handle": "ecouteurs-sans-fil",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Écouteurs",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Ouvrez le boîtier, portez-les, écoutez. Des écouteurs légers pour les trajets, le sport et les réunions.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Écouteurs sans fil",
+   "description": "Votre musique et vos appels, sans un seul câble. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869756236",
+   "gid://shopify/Collection/706869985612",
+   "gid://shopify/Collection/706869952844"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "59.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Votre musique et vos appels, sans un seul câble."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Connexion : Bluetooth\", \"Recharge : USB-C\", \"Coloris : Blanc\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-buds.webp",
+    "alt": "Écouteurs sans fil",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-buds-2.webp",
+    "alt": "Écouteurs sans fil",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p2": {
+  "title": "Casque sans fil",
+  "handle": "casque-sans-fil",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Casque",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Des coussinets enveloppants et un arceau souple pour écouter longtemps sans y penser.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Casque sans fil",
+   "description": "Coupez-vous du bruit, restez dans le son. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869756236",
+   "gid://shopify/Collection/706869985612"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "129.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Coupez-vous du bruit, restez dans le son."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Connexion : Bluetooth\", \"Port : circum-auriculaire\", \"Recharge : USB-C\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-headphones.webp",
+    "alt": "Casque sans fil",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p3": {
+  "title": "Chargeur USB-C 2 ports",
+  "handle": "chargeur-usb-c",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Chargeur",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Compact dans le sac, efficace au bureau. Branchez téléphone et ordinateur en même temps.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Chargeur USB-C 2 ports",
+   "description": "Deux appareils, une seule prise. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869789004",
+   "gid://shopify/Collection/706869985612"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "39.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Deux appareils, une seule prise."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Ports : 2 × USB-C\", \"Puissance : à renseigner\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-charger.webp",
+    "alt": "Chargeur USB-C 2 ports",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p4": {
+  "title": "Câble USB-C tressé",
+  "handle": "cable-usb-c-tresse",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Câble",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Une gaine tressée qui résiste aux plis du quotidien et ne s’emmêle pas.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Câble USB-C tressé",
+   "description": "Tressé pour durer, assez long pour vivre avec. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869789004",
+   "gid://shopify/Collection/706869985612"
+  ],
+  "productOptions": [
+   {
+    "name": "Longueur",
+    "values": [
+     {
+      "name": "1 m"
+     },
+     {
+      "name": "2 m"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Longueur",
+      "name": "1 m"
+     }
+    ],
+    "price": "14.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Longueur",
+      "name": "2 m"
+     }
+    ],
+    "price": "19.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Tressé pour durer, assez long pour vivre avec."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Connecteurs : USB-C vers USB-C\", \"Gaine : textile tressé\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-cable.webp",
+    "alt": "Câble USB-C tressé",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p5": {
+  "title": "Montre connectée",
+  "handle": "montre-connectee",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Montre",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Notifications, activité, minuteur : l’essentiel au poignet, le téléphone dans la poche.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Montre connectée",
+   "description": "Votre journée, d’un coup d’œil. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869854540",
+   "gid://shopify/Collection/706869985612",
+   "gid://shopify/Collection/706869952844"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "149.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Votre journée, d’un coup d’œil."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Bracelet : silicone\", \"Connexion : Bluetooth\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-watch.webp",
+    "alt": "Montre connectée",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p6": {
+  "title": "Chargeur sans fil magnétique",
+  "handle": "chargeur-sans-fil",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Chargeur",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Un aimant aligne votre téléphone au bon endroit, à chaque fois.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Chargeur sans fil magnétique",
+   "description": "Posez. Ça charge. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869821772",
+   "gid://shopify/Collection/706869789004"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "34.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Posez. Ça charge."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Fixation : magnétique\", \"Alimentation : USB-C\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-puck.webp",
+    "alt": "Chargeur sans fil magnétique",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p7": {
+  "title": "Coque magnétique",
+  "handle": "coque-magnetique",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Coque",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Une protection discrète, avec un anneau magnétique intégré pour vos supports et chargeurs.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Coque magnétique",
+   "description": "Fine, douce, prête pour la charge sans fil. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869821772",
+   "gid://shopify/Collection/706869952844"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "24.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Fine, douce, prête pour la charge sans fil."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Finition : mate\", \"Modèles compatibles : à renseigner\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-case.webp",
+    "alt": "Coque magnétique",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p8": {
+  "title": "Enceinte connectée",
+  "handle": "enceinte-connectee",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Enceinte",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Son textile sombre se fait oublier. Pas sa musique.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Enceinte connectée",
+   "description": "Un son ample dans un format discret. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869887308",
+   "gid://shopify/Collection/706869756236"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "79.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Un son ample dans un format discret."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Connexion : Bluetooth et Wi-Fi\", \"Habillage : textile\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-speaker.webp",
+    "alt": "Enceinte connectée",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p9": {
+  "title": "Traceur d’objets",
+  "handle": "traceur-objets",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Traceur",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Accrochez-le à un trousseau ou glissez-le dans un sac, puis retrouvez-le depuis votre téléphone.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Traceur d’objets",
+   "description": "Vos clés ne sont plus jamais perdues. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869887308",
+   "gid://shopify/Collection/706869952844"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "24.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Vos clés ne sont plus jamais perdues."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Format : 32 mm\", \"Pile : à renseigner\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-tracker.webp",
+    "alt": "Traceur d’objets",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p10": {
+  "title": "Clavier compact rétroéclairé",
+  "handle": "clavier-compact",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Clavier",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Un format compact et un rétroéclairage bleu pour travailler ou jouer tard.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Clavier compact rétroéclairé",
+   "description": "Plus de place sur le bureau, plus de plaisir à écrire. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869920076",
+   "gid://shopify/Collection/706869985612"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "89.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Plus de place sur le bureau, plus de plaisir à écrire."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Rétroéclairage : bleu\", \"Connexion : USB-C\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-keyboard.webp",
+    "alt": "Clavier compact rétroéclairé",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ "p11": {
+  "title": "Hub USB-C 4 ports",
+  "handle": "hub-usb-c",
+  "status": "ACTIVE",
+  "vendor": "TECH DIGITAL",
+  "productType": "Hub",
+  "tags": [
+   "exemple"
+  ],
+  "descriptionHtml": "<p>Écran, clé USB, carte mémoire : reconnectez tout ce que votre ordinateur a oublié.</p><p><em>Fiche d’exemple : visuel 3D, prix et caractéristiques à remplacer par ceux de votre produit.</em></p>",
+  "seo": {
+   "title": "Hub USB-C 4 ports",
+   "description": "Tous vos branchements, un seul port. Garantie légale de 2 ans, 14 jours pour changer d’avis."
+  },
+  "collections": [
+   "gid://shopify/Collection/706869920076",
+   "gid://shopify/Collection/706869952844"
+  ],
+  "productOptions": [
+   {
+    "name": "Title",
+    "values": [
+     {
+      "name": "Default Title"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Title",
+      "name": "Default Title"
+     }
+    ],
+    "price": "49.90",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "metafields": [
+   {
+    "namespace": "custom",
+    "key": "accroche",
+    "type": "single_line_text_field",
+    "value": "Tous vos branchements, un seul port."
+   },
+   {
+    "namespace": "custom",
+    "key": "caracteristiques",
+    "type": "list.single_line_text_field",
+    "value": "[\"Ports : 4\", \"Boîtier : aluminium\"]"
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/talzoh/python/7ceadd8b3251252f44c0f156cc790a2ef675b042/tech-digital/visuels-produits/p-hub.webp",
+    "alt": "Hub USB-C 4 ports",
+    "contentType": "IMAGE"
+   }
+  ]
+ }
+}
