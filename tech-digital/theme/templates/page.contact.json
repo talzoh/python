@@ -4,7 +4,35 @@
    "type": "contact-form",
    "settings": {
     "subjects": "Une question sur un produit\nMa commande\nUn retour ou une garantie\nAutre demande"
-   }
+   },
+   "blocks": {
+    "suivi": {
+     "type": "info",
+     "settings": {
+      "title": "Une commande en cours ?",
+      "text": "<p>Indiquez votre numéro de commande : nous retrouverons votre dossier plus vite.</p>"
+     }
+    },
+    "retour": {
+     "type": "info",
+     "settings": {
+      "title": "Vous avez changé d’avis ?",
+      "text": "<p>Vous avez 14 jours après réception. <a href=\"/pages/retractation\">Faites votre demande en ligne</a>.</p>"
+     }
+    },
+    "faq": {
+     "type": "info",
+     "settings": {
+      "title": "Une question fréquente ?",
+      "text": "<p>La réponse est peut-être déjà dans notre <a href=\"/pages/faq\">FAQ</a>.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "suivi",
+    "retour",
+    "faq"
+   ]
   }
  },
  "order": [
