@@ -2,7 +2,7 @@
   "sections": {
     "banner": {"type": "banner-card", "settings": {"image": "shopify://shop_images/cdc2843abacdb8e1e43f60277c405ae4.jpg", "image_alt": "Téléphone fixé à côté d’un ordinateur portable", "title": "Votre téléphone mérite les bons accessoires", "text": "Recharger, fixer, écouter : TechDigiTal réunit des accessoires pratiques pour votre téléphone, à la maison comme en déplacement.", "button": "JE VEUX ACHETER", "link": "shopify://collections/all"}},
     "best": {"type": "featured-products", "settings": {"collection": "", "title": "DÉCOUVREZ NOS PRODUITS", "text": "", "limit": 12, "grid": true, "button": "Tout afficher"}},
-    "promo": {"type": "promo-text", "settings": {"title": "UPGRADE YOUR DIGITAL LIFE.", "text": "Moins de fils qui traînent, plus de liberté. Trouvez l’accessoire qui change votre journée.", "button": "J’EN PROFITE", "link": "shopify://collections/all"}},
+    "promo": {"type": "promo-text", "settings": {"title": "ACHETEZ MALIN, VIVEZ CONNECTÉ !", "text": "Moins de fils qui traînent, plus de liberté. Trouvez l’accessoire qui change votre journée.", "button": "J’EN PROFITE", "link": "shopify://collections/all"}},
     "video": {"type": "video-feature", "settings": {"title": "À la une", "fit": false, "product": "enceinte-bluetooth-a90-60w"}},
     "cols": {"type": "columns", "blocks": {
       "a": {"type": "column", "settings": {"title": "PRATIQUE", "subtitle": "Pensé pour tous les jours", "text": "Des accessoires simples à installer et à utiliser, sans réglage compliqué."}},
