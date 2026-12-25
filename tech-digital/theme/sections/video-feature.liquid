@@ -1,0 +1,23 @@
+{%- liquid
+  assign p = section.settings.product
+  assign video = section.settings.video
+  assign img = section.settings.image | default: p.featured_image
+-%}
+{%- if video != blank or img != blank or request.design_mode -%}
+<div class="wrap section--tight vfeat" data-reveal>
+  <h2>{{ section.settings.title | escape }}</h2>
+  {%- if video != blank -%}
+    <div class="vfeat__box">{{ video | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '1600x' }}</div>
+  {%- elsif img != blank -%}
+    <a class="vfeat__box{% if section.settings.fit %} vfeat__box--fit{% endif %}" href="{{ p.url | default: routes.all_products_collection_url }}">{{ img | image_url: width: 1800 | image_tag: widths: '480,800,1200,1800', sizes: '(min-width: 1360px) 1360px, 100vw', loading: 'lazy', alt: p.title }}</a>
+  {%- else -%}
+    <p class="hint">Choisissez une vidéo, une image ou un produit.</p>
+  {%- endif -%}
+  {%- if p != blank -%}
+    <div class="vfeat__bar"><div><strong>{{ p.title | escape }}</strong>{% render 'price', product: p %}</div><a class="btn btn--primary" href="{{ p.url }}">{{ 'product.view' | t }}</a></div>
+  {%- endif -%}
+</div>
+{%- endif -%}
+{% schema %}
+{"name":"Vidéo produit","tag":"section","settings":[{"type":"text","id":"title","label":"Titre","default":"À la une"},{"type":"video","id":"video","label":"Vidéo","info":"Sans vidéo, l'image ou la photo du produit s'affiche."},{"type":"image_picker","id":"image","label":"Image"},{"type":"checkbox","id":"fit","label":"Montrer l'image entière","default":false},{"type":"product","id":"product","label":"Produit"}],"presets":[{"name":"Vidéo produit"}]}
+{% endschema %}

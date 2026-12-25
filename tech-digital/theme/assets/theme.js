@@ -163,7 +163,9 @@
   if (product) {
     const goto = (i) => {
       const main = $('.gallery__main', product);
-      if (main) main.scrollTo({ left: main.clientWidth * i });
+      if (!main) return;
+      $$('.gallery__item', main).forEach((el, n) => el.classList.toggle('is-lead', n === i));
+      main.scrollTo({ left: main.clientWidth * i });
     };
     const mark = () => {
       const main = $('.gallery__main', product);

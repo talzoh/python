@@ -20,7 +20,7 @@
     <div class="gallery" role="region" aria-label="{{ 'accessibility.gallery' | t }}">
       <div class="gallery__main" tabindex="0">
         {%- for media in images -%}
-          <div class="gallery__item">
+          <div class="gallery__item{% if media_index == forloop.index0 or media_index == blank and forloop.first %} is-lead{% endif %}">
             {%- case media.media_type -%}
               {%- when 'image' -%}
                 {%- if forloop.first -%}

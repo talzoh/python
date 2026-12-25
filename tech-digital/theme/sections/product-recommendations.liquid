@@ -1,10 +1,31 @@
-{%- assign intent = section.settings.intent -%}
-<div data-recommendations="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit={{ section.settings.limit }}&section_id={{ section.id }}&intent={{ intent }}">
-  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+{%- liquid
+  assign intent = section.settings.intent
+  assign limit = section.settings.limit
+  assign list = recommendations.products
+  assign show = false
+  if recommendations.performed or intent == 'related'
+    if recommendations.products_count > 0
+      assign show = true
+    elsif intent == 'related'
+      assign list = collections['all'].products
+      if collections['all'].products_count > 1
+        assign show = true
+      endif
+    endif
+  endif
+  assign shown = 0
+-%}
+<div data-recommendations="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit={{ limit }}&section_id={{ section.id }}&intent={{ intent }}">
+  {%- if show -%}
     <div class="wrap" style="padding-bottom:var(--section)">
-      <div class="section-head"><h2>{{ section.settings.title | escape }}</h2>
-        <div class="rail-nav"><button class="icon-btn" type="button" data-prev aria-label="{{ 'accessibility.scroll_prev' | t }}">{% render 'icon', name: 'arrow' %}</button><button class="icon-btn" type="button" aria-label="{{ 'accessibility.scroll_next' | t }}">{% render 'icon', name: 'arrow' %}</button></div></div>
-      <div class="rail">{%- for p in recommendations.products -%}<div>{% render 'product-card', product: p %}</div>{%- endfor -%}</div>
+      <div class="section-head"><h2>{{ section.settings.title | escape }}</h2></div>
+      <div class="grid grid--4">
+        {%- for p in list -%}
+          {%- if p.id == product.id or shown >= limit -%}{%- continue -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <div>{% render 'product-card', product: p %}</div>
+        {%- endfor -%}
+      </div>
     </div>
   {%- endif -%}
 </div>

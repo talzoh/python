@@ -1,6 +1,18 @@
-{%- doc -%} Logo : image des réglages, sinon logotype typographique. {%- enddoc -%}
+{%- doc -%}
+  Logo : image des réglages, sinon symbole et logotype.
+  @param {string} [uid] - Emplacement du logo, unique dans la page
+{%- enddoc -%}
 {%- if settings.logo != blank -%}
   {{ settings.logo | image_url: width: 480 | image_tag: class: 'logo__img', alt: shop.name, loading: 'eager', style: 'width:auto' }}
 {%- else -%}
-  <span class="logo">{{ settings.storefront_name | default: shop.name | escape }}</span>
+  {%- liquid
+    assign logo_uid = uid | default: 'logo'
+    assign name = settings.storefront_name | default: shop.name | escape
+    assign accent = settings.logo_accent | escape
+    if accent != blank
+      assign colored = '<span class="logo__accent">' | append: accent | append: '</span>'
+      assign name = name | replace_first: accent, colored
+    endif
+  -%}
+  <span class="logo">{% render 'logo-mark', uid: logo_uid %}<span class="logo__name">{{ name }}</span></span>
 {%- endif -%}

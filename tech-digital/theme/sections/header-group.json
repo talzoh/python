@@ -1,1 +1,47 @@
-{"type":"header","name":"En-tête","sections":{"announcement":{"type":"announcement-bar","blocks":{"a":{"type":"item","settings":{"text":"Paiement sécurisé"}},"b":{"type":"item","settings":{"text":"14 jours pour changer d’avis, garantie légale de 2 ans"}},"c":{"type":"item","settings":{"text":"Une question ? Écrivez-nous","link":"/pages/contact"}}},"block_order":["b","a","c"],"settings":{}},"header":{"type":"header","settings":{"menu":"main-menu"}}},"order":["announcement","header"]}
+{
+  "type": "header",
+  "name": "En-tête",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "a": {
+          "type": "item",
+          "settings": {
+            "text": "Paiement sécurisé"
+          }
+        },
+        "b": {
+          "type": "item",
+          "settings": {
+            "text": "14 jours pour changer d’avis, garantie légale de 2 ans"
+          }
+        },
+        "c": {
+          "type": "item",
+          "settings": {
+            "text": "Une question ? Écrivez-nous",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "b",
+        "a",
+        "c"
+      ],
+      "settings": {},
+      "disabled": true
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

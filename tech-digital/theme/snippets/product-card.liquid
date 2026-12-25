@@ -32,7 +32,7 @@
     {% render 'price', product: product %}
   </div>
   <div class="card__action">
-    {%- if product.available and product.price > 0 and product.has_only_default_variant -%}
+    {%- if product.available and product.price > 0 and product.variants_count == 1 -%}
       {%- form 'product', product, id: null, class: 'card__form', data-product-form: '' -%}
         <input type="hidden" name="id" value="{{ first.id }}">
         <button class="btn btn--ghost btn--full" type="submit" name="add">

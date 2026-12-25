@@ -1,16 +1,23 @@
-{%- assign products = section.settings.collection.products -%}
+{%- liquid
+  assign products = section.settings.collection.products
+  assign more_url = section.settings.collection.url
+  if products.size == 0 or products == blank
+    assign products = collections['all'].products
+    assign more_url = routes.all_products_collection_url
+  endif
+-%}
 {%- if products.size > 0 or request.design_mode -%}
 <div class="wrap section" data-reveal>
   <div class="section-head">
     <div><h2>{{ section.settings.title | escape }}</h2>{%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}</div>
-    <div class="rail-nav"><button class="icon-btn" type="button" data-prev aria-label="{{ 'accessibility.scroll_prev' | t }}">{% render 'icon', name: 'arrow' %}</button><button class="icon-btn" type="button" aria-label="{{ 'accessibility.scroll_next' | t }}">{% render 'icon', name: 'arrow' %}</button></div>
+    {%- unless section.settings.grid -%}<div class="rail-nav"><button class="icon-btn" type="button" data-prev aria-label="{{ 'accessibility.scroll_prev' | t }}">{% render 'icon', name: 'arrow' %}</button><button class="icon-btn" type="button" aria-label="{{ 'accessibility.scroll_next' | t }}">{% render 'icon', name: 'arrow' %}</button></div>{%- endunless -%}
   </div>
-  <div class="rail">
+  <div class="{% if section.settings.grid %}grid{% else %}rail{% endif %}">
     {%- for product in products limit: section.settings.limit -%}<div>{% render 'product-card', product: product %}</div>{%- else -%}<p class="hint">Choisissez une collection contenant des produits.</p>{%- endfor -%}
   </div>
-  {%- if section.settings.button != blank and section.settings.collection != blank -%}<p style="margin-top:2rem"><a class="link" href="{{ section.settings.collection.url }}">{{ section.settings.button | escape }} {% render 'icon', name: 'arrow' %}</a></p>{%- endif -%}
+  {%- if section.settings.button != blank and products.size > 0 -%}<p style="margin-top:2.5rem;text-align:center"><a class="btn btn--dark" href="{{ more_url }}">{{ section.settings.button | escape }}</a></p>{%- endif -%}
 </div>
 {%- endif -%}
 {% schema %}
-{"name":"Sélection de produits","tag":"section","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"text","id":"title","label":"Titre","default":"Meilleures ventes"},{"type":"textarea","id":"text","label":"Texte"},{"type":"range","id":"limit","min":4,"max":16,"step":1,"label":"Nombre de produits","default":8},{"type":"text","id":"button","label":"Lien","default":"Voir toute la sélection"}],"presets":[{"name":"Sélection de produits"}]}
+{"name":"Sélection de produits","tag":"section","settings":[{"type":"collection","id":"collection","label":"Collection","info":"Vide : tous les produits de la boutique."},{"type":"text","id":"title","label":"Titre","default":"Meilleures ventes"},{"type":"textarea","id":"text","label":"Texte"},{"type":"range","id":"limit","min":4,"max":24,"step":1,"label":"Nombre de produits","default":8},{"type":"checkbox","id":"grid","label":"Afficher en grille","default":false},{"type":"text","id":"button","label":"Lien","default":"Voir toute la sélection"}],"presets":[{"name":"Sélection de produits"}]}
 {% endschema %}

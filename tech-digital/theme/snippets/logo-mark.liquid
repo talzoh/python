@@ -1,0 +1,9 @@
+{%- doc -%}
+  Symbole TechDigiTal : un T et un D qui partagent la même tige.
+  @param {string} uid - Identifiant unique du dégradé dans la page
+{%- enddoc -%}
+<svg class="logo__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="td-{{ uid }}" x1="6" y1="6" x2="40" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#5CD0FF"/><stop offset=".5" stop-color="#00A3FF"/><stop offset="1" stop-color="#1769FF"/></linearGradient></defs>
+  <path d="M34 24h2.5C48 24 57 31.6 57 41.500S48 59 36.500 59H34V48.500h2.500c5.600 0 9.500-2.900 9.500-7s-3.900-7-9.500-7H34Z" fill="currentColor"/>
+  <path d="M10 5h47l-6 11H30v43H19V16H4Z" fill="url(#td-{{ uid }})"/>
+</svg>

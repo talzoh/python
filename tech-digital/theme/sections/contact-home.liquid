@@ -1,0 +1,19 @@
+<div class="wrap section" id="contact">
+  <div class="cform">
+    <h2>{{ section.settings.title | escape }}</h2>
+    {%- form 'contact', class: 'form', id: 'contact-home' -%}
+      {%- if form.posted_successfully? -%}<p class="notice" role="status">{{ 'form.success' | t }}</p>{%- endif -%}
+      {%- if form.errors -%}<div class="notice notice--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="form__row">
+        <div class="field"><label for="h-name">{{ 'form.name' | t }}</label><input class="input" id="h-name" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}"></div>
+        <div class="field"><label for="h-email">{{ 'form.email' | t }} *</label><input class="input" id="h-email" type="email" name="contact[email]" autocomplete="email" value="{{ form.email | escape }}" required></div>
+      </div>
+      <div class="field"><label for="h-phone">{{ 'form.phone' | t }}</label><input class="input" id="h-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}"></div>
+      <div class="field"><label for="h-msg">{{ 'form.message' | t }} *</label><textarea class="input" id="h-msg" name="contact[body]" required>{{ form.body | escape }}</textarea></div>
+      <div><button class="btn btn--primary">{{ 'form.send' | t }}</button></div>
+    {%- endform -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Formulaire de contact","tag":"section","settings":[{"type":"text","id":"title","label":"Titre","default":"Une question ? Contactez-nous"}],"presets":[{"name":"Formulaire de contact"}]}
+{% endschema %}

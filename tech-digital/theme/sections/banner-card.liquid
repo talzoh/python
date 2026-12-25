@@ -1,0 +1,19 @@
+<div class="wrap">
+  <div class="bcard">
+    <div class="bcard__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '480,800,1000,1300,1600', sizes: '(min-width: 800px) 58vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image_alt }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </div>
+    <div class="bcard__card">
+      <h1>{{ section.settings.title | escape }}</h1>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if section.settings.button != blank -%}<a class="btn btn--dark" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{"name":"Bannière avec carte","tag":"section","settings":[{"type":"image_picker","id":"image","label":"Image","info":"1600 × 1200 px environ"},{"type":"text","id":"image_alt","label":"Description de l'image"},{"type":"text","id":"title","label":"Titre","default":"Votre téléphone mérite les bons accessoires"},{"type":"textarea","id":"text","label":"Texte"},{"type":"text","id":"button","label":"Bouton","default":"Je veux acheter"},{"type":"url","id":"link","label":"Lien"}],"presets":[{"name":"Bannière avec carte"}]}
+{% endschema %}

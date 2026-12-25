@@ -1,7 +1,7 @@
 <header class="header">
   <div class="wrap header__in">
     <button class="icon-btn header__menu" type="button" data-open="mobile-menu" aria-label="{{ 'accessibility.menu' | t }}" aria-haspopup="dialog">{% render 'icon', name: 'menu' %}</button>
-    <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} – {{ 'general.home' | t }}">{% render 'logo' %}</a>
+    <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} – {{ 'general.home' | t }}">{% render 'logo', uid: 'header' %}</a>
     <nav class="nav" aria-label="{{ 'accessibility.menu' | t }}">
       <ul>
         {%- for link in section.settings.menu.links -%}
@@ -37,7 +37,7 @@
 </header>
 <dialog class="drawer drawer--left" id="mobile-menu" aria-label="{{ 'accessibility.menu' | t }}">
   <div class="drawer__in">
-    <div class="drawer__head">{% render 'logo' %}<button class="icon-btn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+    <div class="drawer__head">{% render 'logo', uid: 'drawer' %}<button class="icon-btn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
     <nav class="drawer__body mobile-nav">
       <ul>
         {%- for link in section.settings.menu.links -%}

@@ -33,6 +33,7 @@
     {% sections 'footer-group' %}
     {% section 'cart-drawer' %}
     {% section 'search-dialog' %}
+    {%- if settings.whatsapp != blank -%}<a class="wa" href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', name: 'chat' %}</a>{%- endif -%}
     <div class="visually-hidden" aria-live="polite" data-live></div>
     <script>
       window.theme = {

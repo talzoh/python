@@ -1,0 +1,11 @@
+<div class="wrap section--tight" data-reveal>
+  <div class="section-head"><h2>{{ section.settings.title | escape }}</h2></div>
+  <ul class="cols">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3>{%- if block.settings.subtitle != blank -%}<strong>{{ block.settings.subtitle | escape }}</strong>{%- endif -%}<p>{{ block.settings.text | escape }}</p></li>
+    {%- endfor -%}
+  </ul>
+</div>
+{% schema %}
+{"name":"Colonnes","tag":"section","settings":[{"type":"text","id":"title","label":"Titre","default":"Titre"}],"blocks":[{"type":"column","name":"Colonne","settings":[{"type":"text","id":"title","label":"Titre","default":"Titre"},{"type":"text","id":"subtitle","label":"Sous-titre"},{"type":"textarea","id":"text","label":"Texte"}]}],"presets":[{"name":"Colonnes","blocks":[{"type":"column"},{"type":"column"},{"type":"column"}]}]}
+{% endschema %}
