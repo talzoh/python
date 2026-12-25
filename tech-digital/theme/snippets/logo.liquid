@@ -2,8 +2,14 @@
   Logo : image des réglages, sinon symbole et logotype.
   @param {string} [uid] - Emplacement du logo, unique dans la page
 {%- enddoc -%}
-{%- if settings.logo != blank -%}
-  {{ settings.logo | image_url: width: 480 | image_tag: class: 'logo__img', alt: shop.name, loading: 'eager', style: 'width:auto' }}
+{%- liquid
+  assign brand_logo = settings.logo
+  if uid == 'footer' and settings.logo_footer != blank
+    assign brand_logo = settings.logo_footer
+  endif
+-%}
+{%- if brand_logo != blank -%}
+  {{ brand_logo | image_url: width: 900 | image_tag: class: 'logo__img', alt: shop.name, loading: 'eager', style: 'width:auto' }}
 {%- else -%}
   {%- liquid
     assign logo_uid = uid | default: 'logo'
