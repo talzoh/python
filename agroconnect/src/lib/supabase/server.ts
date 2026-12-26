@@ -47,6 +47,14 @@ export async function requireStaff() {
   return me;
 }
 
+/** Le projet Supabase demande-t-il de confirmer l'adresse e-mail ? (réglage public) */
+export async function confirmsEmail() {
+  try {
+    const r = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY! }, next: { revalidate: 300 }, signal: AbortSignal.timeout(3000) });
+    return !(await r.json()).mailer_autoconfirm;
+  } catch { return true; }
+}
+
 export const getRegions = cache(async () => {
   const { data } = await (await db()).from('regions').select('id,name,departments(id,name)').order('name').order('name', { referencedTable: 'departments' });
   return data ?? [];

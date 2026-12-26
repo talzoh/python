@@ -13,6 +13,7 @@ function authError(e: { code?: string; message: string }): State {
     email_not_confirmed: 'Confirmez d’abord votre adresse avec le lien reçu par e-mail.',
     over_request_rate_limit: 'Trop de tentatives. Patientez quelques minutes.',
     over_email_send_rate_limit: 'Trop d’e-mails envoyés. Patientez quelques minutes.',
+    user_already_exists: 'Un compte existe déjà avec cette adresse. Connectez-vous.',
     same_password: 'Choisissez un mot de passe différent de l’ancien.',
     weak_password: 'Mot de passe trop faible : 8 caractères avec lettres et chiffres.',
   };

@@ -1,6 +1,10 @@
 import type { NextConfig } from 'next';
 
+// Sans NEXT_PUBLIC_SITE_URL, on prend l'adresse de production fournie par Vercel
+const site = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+
 const config: NextConfig = {
+  ...(site && { env: { NEXT_PUBLIC_SITE_URL: site } }),
   poweredByHeader: false,
   async headers() {
     return [
