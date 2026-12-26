@@ -33,9 +33,9 @@ Le navigateur parle directement à Supabase. Toute règle d’accès est donc da
 | `…0600_notifications_moderation` | notifications, préférences, signalements, vérification, journal |
 | `…0700_stockage_temps_reel_droits` | buckets, temps réel, privilèges |
 | `…0800_donnees_reference` | 14 régions, 46 départements, catégories, groupes communautaires |
+| `…0900_commandes` | commandes en espèces, suivi, retrait et retour du stock |
 
 Un **tutoriel est une publication enrichie** : il hérite sans code supplémentaire des commentaires, j’aime, partages, recherche et signalements.
-| `…0900_commandes` | commandes en espèces, suivi, retrait et retour du stock |
 
 **Commandes** : aucune écriture directe, tout passe par `place_order` et `set_order_status`. La base fige le prix, calcule le total et vérifie chaque étape. Le stock ne baisse qu’à la confirmation du vendeur (une fausse commande ne bloque rien) et revient si la vente est annulée. Téléphone et lieu de livraison sont effacés si elle n’aboutit pas.
 
