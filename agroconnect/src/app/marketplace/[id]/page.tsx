@@ -45,21 +45,22 @@ export default async function Page({ params }: Props) {
     <PageTitle back="/marketplace" action={<FavButton id={l.id} faved={!!l.faved?.length} />}>{l.title}</PageTitle>
     <div className="gap-6 lg:grid lg:grid-cols-[1.3fr_1fr]">
       <div className="space-y-3">
-        {l.hidden_at && <p className="panel !bg-terre-2 text-terre">Annonce masquée par la modération.</p>}
+        {l.hidden_at && <p className="panel !bg-terre-2 text-rouille">Annonce masquée par la modération.</p>}
         <div className="overflow-hidden sm:rounded-xl"><Gallery media={l.media} alt={l.title} /></div>
         <div className="panel space-y-3"><h2 className="text-lg font-bold">Description</h2><p className="whitespace-pre-wrap break-words">{l.description || 'Le vendeur n’a pas ajouté de description.'}</p>
           <p className="text-sm text-gris">{l.category.name_fr}, publiée le {date(l.created_at)}</p></div>
       </div>
       <div className="space-y-3 max-lg:mt-3">
         <div className="panel space-y-4">
-          <p className="font-display text-3xl font-extrabold text-foret">{xof(l.price_xof)}<span className="text-lg font-semibold text-gris"> / {l.unit}</span></p>
+          <p className="font-display text-3xl font-extrabold text-vert">{xof(l.price_xof)}<span className="text-lg font-semibold text-gris"> / {l.unit}</span></p>
           <ul className="space-y-1">
             <li>{l.negotiable ? 'Prix négociable' : 'Prix ferme'}</li>
-            <li className={available ? '' : 'font-semibold text-terre'}>{l.status !== 'active' ? `Annonce ${LISTING_STATUS[l.status].toLowerCase()}` : l.quantity > 0 ? `En stock : ${qty(l.quantity, l.unit)}` : 'Rupture de stock'}</li>
+            <li className={available ? '' : 'font-semibold text-rouille'}>{l.status !== 'active' ? `Annonce ${LISTING_STATUS[l.status].toLowerCase()}` : l.quantity > 0 ? `En stock : ${qty(l.quantity, l.unit)}` : 'Rupture de stock'}</li>
             <li className="flex items-center gap-1"><MapPin className="size-4" />{[l.commune, l.department?.name, l.region?.name].filter(Boolean).join(', ')}</li>
           </ul>
           <div className="flex items-center gap-3 border-t border-trait pt-4"><Avatar p={l.seller} size={48} /><div><Name p={l.seller} /><p className="text-sm text-gris">{ACCOUNT_TYPES[l.seller.account_type]}</p></div></div>
           {!mine && <>
+            {available && !l.hidden_at && <Link href={`/marketplace/${l.id}/commander`} className="btn-mais w-full">{t('Commander')}</Link>}
             <ActionForm action={startConversation} submit={t('Écrire au vendeur')} button="btn-primary w-full"><input type="hidden" name="other" value={l.seller_id} /><input type="hidden" name="listing" value={l.id} /></ActionForm>
             {phone && <a href={`tel:${phone}`} className="btn-soft w-full"><Phone className="size-4" /> {t('Appeler')} {phone}</a>}
             <p className="rounded-lg bg-mais-2 p-3 text-sm">N’envoyez pas d’argent avant d’avoir vu le produit. AgroLink n’encaisse aucun paiement et ne vous demandera jamais votre code Wave ou Orange Money.</p>

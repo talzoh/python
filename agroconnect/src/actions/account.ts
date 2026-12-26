@@ -34,7 +34,7 @@ export async function updateProfile(_: State, form: FormData): Promise<State> {
   redirect(`/profil/${me.id}`);
 }
 
-const PREFS = ['follow', 'like', 'comment', 'reply', 'answer', 'message', 'group', 'listing'] as const;
+const PREFS = ['follow', 'like', 'comment', 'reply', 'answer', 'message', 'group', 'listing', 'order'] as const;
 export async function updatePreferences(_: State, form: FormData): Promise<State> {
   const me = await requireMe();
   const sb = await db();
@@ -48,11 +48,20 @@ export async function updatePreferences(_: State, form: FormData): Promise<State
   return { ok: 'Préférences enregistrées.' };
 }
 
+const THEMES = ['auto', 'clair', 'sombre'];
+export async function hideStartList() {
+  const me = await requireMe();
+  (await cookies()).set('demarrage', me.id, { path: '/', maxAge: 31536000, sameSite: 'lax' });
+  revalidatePath('/');
+}
+
 export async function updateDisplay(_: State, form: FormData): Promise<State> {
   const jar = await cookies();
   const o = { path: '/', maxAge: 31536000, sameSite: 'lax' } as const;
   jar.set('langue', form.get('langue') === 'wo' ? 'wo' : 'fr', o);
   jar.set('eco', form.get('eco') === 'on' ? '1' : '0', o);
+  const theme = String(form.get('theme'));
+  jar.set('theme', THEMES.includes(theme) ? theme : 'auto', o);
   revalidatePath('/', 'layout');
   return { ok: 'Affichage mis à jour.' };
 }

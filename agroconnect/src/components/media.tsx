@@ -46,8 +46,8 @@ export function MediaPicker({ max, initial = [], onBusy }: { max: number; initia
               // eslint-disable-next-line @next/next/no-img-element
               <img src={mediaUrl(i.media.thumb_path ?? i.media.path)} alt="" className="size-full object-cover" />
             ) : (
-              <div className={`flex size-full flex-col justify-end p-2 text-xs ${i.error ? 'text-terre' : 'text-gris'}`} role="status">
-                {i.error ?? <>{i.status}{i.ratio !== undefined && ` ${Math.round(i.ratio * 100)} %`}<progress className="mt-1 h-1.5 w-full accent-foret" value={i.ratio} /></>}
+              <div className={`flex size-full flex-col justify-end p-2 text-xs ${i.error ? 'text-rouille' : 'text-gris'}`} role="status">
+                {i.error ?? <>{i.status}{i.ratio !== undefined && ` ${Math.round(i.ratio * 100)} %`}<progress className="mt-1 h-1.5 w-full accent-pousse" value={i.ratio} /></>}
               </div>
             )}
             {i.media?.kind === 'video' && <Play className="absolute bottom-1 left-1 size-6 rounded-full bg-black/60 p-1 text-white" />}
@@ -56,7 +56,7 @@ export function MediaPicker({ max, initial = [], onBusy }: { max: number; initia
         ))}
         {items.length < max && (
           <li className="aspect-square">
-            <label className="flex size-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-[#b9c6bb] p-1 text-center text-sm font-medium text-foret focus-within:outline-3 focus-within:outline-mais hover:bg-pousse-2">
+            <label className="flex size-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-champ p-1 text-center text-sm font-medium text-vert focus-within:outline-3 focus-within:outline-mais hover:bg-pousse-2">
               <ImagePlus /> Photo ou vidéo
               <input type="file" multiple accept="image/*,video/*" className="sr-only" onChange={(e) => { void add([...(e.target.files ?? [])]); e.target.value = ''; }} />
             </label>
@@ -87,7 +87,7 @@ export function VideoPlayer({ src, poster, size, className = '' }: { src: string
     <button type="button" onClick={() => setOn(true)} className={`relative block bg-foret ${className}`} aria-label={`Lire la vidéo${size ? ` (${bytes(size)})` : ''}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {poster && <img src={poster} alt="" loading="lazy" className="size-full object-cover opacity-90" />}
-      <span className="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-mais text-encre"><Play className="ml-1 size-7 fill-current" /></span>
+      <span className="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-mais text-[#17231c]"><Play className="ml-1 size-7 fill-current" /></span>
       {!!size && <span className="absolute bottom-2 right-2 rounded bg-black/70 px-2 py-0.5 text-sm text-white">{bytes(size)}</span>}
     </button>
   );

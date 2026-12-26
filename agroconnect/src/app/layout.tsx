@@ -23,7 +23,7 @@ export const viewport: Viewport = { themeColor: '#123c2a', width: 'device-width'
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const [lang, me, jar] = await Promise.all([getLang(), getMe(), cookies()]);
   return (
-    <html lang={lang} className={bricolage.variable}>
+    <html lang={lang} data-theme={['clair', 'sombre'].find((v) => v === jar.get('theme')?.value) ?? 'auto'} className={bricolage.variable}>
       <body>
         <AppProvider value={{ lang, meId: me?.id ?? null, eco: jar.get('eco')?.value === '1', staff: !!me && me.role !== 'member' && !me.suspended_at }}>
           <LiveProvider>

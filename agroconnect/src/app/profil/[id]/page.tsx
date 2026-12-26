@@ -38,19 +38,19 @@ export default async function Page({ params, searchParams }: Props) {
   const place = [p.commune, (p.department as unknown as { name: string } | null)?.name, (p.region as unknown as { name: string } | null)?.name].filter(Boolean).join(', ');
   return (
     <div className="space-y-3">
-      <section className="border-y border-trait bg-white sm:mt-2 sm:rounded-xl sm:border">
+      <section className="border-y border-trait bg-carte sm:mt-2 sm:rounded-xl sm:border">
         <div className="sillons h-24 sm:rounded-t-xl" />
         <div className="-mt-12 space-y-4 px-4 pb-5">
-          <div className="flex items-end justify-between gap-3"><span className="rounded-full border-4 border-white"><Avatar p={p} size={96} /></span>
+          <div className="flex items-end justify-between gap-3"><span className="rounded-full border-4 border-carte"><Avatar p={p} size={96} /></span>
             {mine ? <Link href="/profil/modifier" className="btn-line">Modifier mon profil</Link> : !block && <FollowButton id={id} following={!!follow} />}</div>
-          <div><h1 className="text-2xl font-bold"><Name p={p} link={false} /></h1><p className="font-medium text-foret-2">{p.activity || ACCOUNT_TYPES[p.account_type]}</p>
+          <div><h1 className="text-2xl font-bold"><Name p={p} link={false} /></h1><p className="font-medium text-vert-2">{p.activity || ACCOUNT_TYPES[p.account_type]}</p>
             {place && <p className="flex items-center gap-1 text-gris"><MapPin className="size-4" />{place}</p>}</div>
           <ul className="flex flex-wrap gap-x-5 font-medium">
             <li>{plural(p.posts_count, 'publication')}</li><li>{plural(p.followers_count, 'abonné')}</li><li>{plural(p.following_count, 'abonnement')}</li>
           </ul>
-          {p.suspended_at && <p className="rounded-lg bg-terre-2 p-3 text-terre">Compte suspendu.</p>}
+          {p.suspended_at && <p className="rounded-lg bg-terre-2 p-3 text-rouille">Compte suspendu.</p>}
           {p.bio && <p className="whitespace-pre-wrap break-words">{p.bio}</p>}
-          {p.products.length > 0 && <ul aria-label="Produits proposés" className="flex flex-wrap gap-1.5">{p.products.map((x) => <li key={x} className="tag bg-mais-2 text-[#6b4a00]">{x}</li>)}</ul>}
+          {p.products.length > 0 && <ul aria-label="Produits proposés" className="flex flex-wrap gap-1.5">{p.products.map((x) => <li key={x} className="tag bg-mais-2 text-ocre">{x}</li>)}</ul>}
           {contact && (contact.phone || contact.whatsapp || contact.contact_email) && (
             <div className="space-y-2">{mine && <p className="text-sm text-gris">Vos coordonnées, affichées selon votre réglage de confidentialité :</p>}
               <div className="flex flex-wrap gap-2">

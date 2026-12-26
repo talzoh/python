@@ -10,7 +10,7 @@ const wo: Record<string, string> = {
   'Mon exploitation': 'Sama tool', 'Mon profil': 'Sama profil', Menu: 'Menu', Notifications: 'Yëgle yi', Paramètres: 'Paramètre yi',
   'Se connecter': 'Duggu', 'Créer un compte': 'Bindu', 'Se déconnecter': 'Génn', Publier: 'Siiwal', Commenter: 'Joxe xalaat',
   Partager: 'Séddoo', Enregistrer: 'Denc', Suivre: 'Topp', 'Abonné(e)': 'Yaa ngi topp', Rechercher: 'Seet', Envoyer: 'Yónnee',
-  Vendre: 'Jaay', Acheter: 'Jënd', Prix: 'Njëg', Région: 'Diiwaan', Supprimer: 'Far', Annuler: 'Bàyyi', Répondre: 'Tontu',
+  Vendre: 'Jaay', Acheter: 'Jënd', Commander: 'Jënd', Prix: 'Njëg', Région: 'Diiwaan', Supprimer: 'Far', Annuler: 'Bàyyi', Répondre: 'Tontu',
   'J’aime': 'Neex na ma', Questions: 'Laaj yi', Question: 'Laaj', Groupes: 'Mbooloo yi', Membres: 'Way-bokk yi', Récolte: 'Ngóob',
   Élevage: 'Càmm', Conseil: 'Digle', Enregistrements: 'Li nga denc', 'Écrire au vendeur': 'Bindal jaaykat bi', Appeler: 'Woo',
   'Rejoindre': 'Bokk ci', 'Pour vous': 'Ngir yow', Abonnements: 'Ñi ngay topp', 'Voir plus': 'Yokk',

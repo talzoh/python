@@ -20,7 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
         <Field label="Adresse e-mail"><Input name="email" type="email" autoComplete="email" required /></Field>
         <Field label="Mot de passe"><Input name="password" type="password" autoComplete="current-password" required /></Field>
       </ActionForm>
-      <p className="flex flex-wrap justify-between gap-2"><Link className="font-semibold text-foret-2 underline" href="/inscription">Créer un compte</Link><Link className="text-foret-2 underline" href="/mot-de-passe-oublie">Mot de passe oublié</Link></p>
+      <p className="flex flex-wrap justify-between gap-2"><Link className="font-semibold text-vert-2 underline" href="/inscription">Créer un compte</Link><Link className="text-vert-2 underline" href="/mot-de-passe-oublie">Mot de passe oublié</Link></p>
     </div>
   );
 }

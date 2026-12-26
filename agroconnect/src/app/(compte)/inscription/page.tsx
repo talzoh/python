@@ -26,7 +26,7 @@ export default async function Page() {
         <Field label="Mot de passe" hint="8 caractères minimum, avec des lettres et des chiffres."><Input name="password" type="password" autoComplete="new-password" minLength={8} required /></Field>
         <Check name="terms" required label={<>J’accepte les <Link href="/regles" target="_blank" className="underline">règles de la communauté et l’usage de mes données</Link>.</>} />
       </ActionForm>
-      <p>Déjà inscrit(e) ? <Link className="font-semibold text-foret-2 underline" href="/connexion">Se connecter</Link></p>
+      <p>Déjà inscrit(e) ? <Link className="font-semibold text-vert-2 underline" href="/connexion">Se connecter</Link></p>
     </div>
   );
 }

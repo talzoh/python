@@ -179,8 +179,8 @@ export function Chat({ id, title, subtitle, listing, titleHref, initial, members
     const mine = m.sender_id === meId, who = names[m.sender_id];
     return (
       <div className={`flex ${mine ? 'justify-end' : ''}`}>
-        <div className={`max-w-[85%] rounded-2xl px-3 py-2 ${mine ? 'rounded-br-sm bg-foret text-white' : 'rounded-bl-sm border border-trait bg-white'}`}>
-          {!mine && !isDirect && <p className="text-sm font-bold text-foret-2">{who ? fullName(who) : 'Ancien membre'}</p>}
+        <div className={`max-w-[85%] rounded-2xl px-3 py-2 ${mine ? 'rounded-br-sm bg-foret text-white' : 'rounded-bl-sm border border-trait bg-carte'}`}>
+          {!mine && !isDirect && <p className="text-sm font-bold text-vert-2">{who ? fullName(who) : 'Ancien membre'}</p>}
           {m.deleted_at ? <p className="italic opacity-75">Message supprimé</p> : <>
             {m.attachment_path && <Attachment m={m} />}
             {m.body && <p className="whitespace-pre-wrap break-words">{m.body}</p>}
@@ -203,18 +203,18 @@ export function Chat({ id, title, subtitle, listing, titleHref, initial, members
 
   return (
     <div className="flex h-dvh flex-col lg:h-[calc(100dvh-3.6rem)]">
-      <header className="flex items-center gap-1 border-b border-trait bg-white px-1 py-1.5">
+      <header className="flex items-center gap-1 border-b border-trait bg-carte px-1 py-1.5">
         <Link href="/messages" className="icon-btn" aria-label="Retour aux messages"><ChevronLeft /></Link>
         <Link href={titleHref} className="min-w-0 flex-1">
           <h1 className="truncate text-lg font-bold leading-tight">{title}</h1>
           <p className="truncate text-sm text-gris" suppressHydrationWarning>
-            {isOnline ? <span className="font-semibold text-foret-2">En ligne</span> : online ? `Vu(e) ${ago(online)}` : subtitle}
+            {isOnline ? <span className="font-semibold text-vert-2">En ligne</span> : online ? `Vu(e) ${ago(online)}` : subtitle}
           </p>
         </Link>
         <button type="button" className="icon-btn" aria-label={find === null ? 'Rechercher dans la conversation' : 'Fermer la recherche'} onClick={() => { setFind(find === null ? '' : null); setResults([]); }}>{find === null ? <Search /> : <X />}</button>
       </header>
       {listing && <Link href={`/marketplace/${listing.id}`} className="truncate border-b border-trait bg-mais-2 px-4 py-2 text-sm font-medium">Annonce : {listing.title}</Link>}
-      {find !== null && <div className="border-b border-trait bg-white p-2"><input type="search" autoFocus className="input" placeholder="Rechercher un mot" aria-label="Rechercher un mot" value={find} onChange={(e) => setFind(e.target.value)} /></div>}
+      {find !== null && <div className="border-b border-trait bg-carte p-2"><input type="search" autoFocus className="input" placeholder="Rechercher un mot" aria-label="Rechercher un mot" value={find} onChange={(e) => setFind(e.target.value)} /></div>}
       <div className="flex-1 overflow-y-auto overscroll-contain px-3 py-4">
         {find !== null && find.trim().length >= 2 ? (
           <ul className="space-y-3">{results.length === 0 && <li className="text-gris">Aucun message trouvé.</li>}{results.map((m) => <li key={m.id}><p className="text-center text-xs text-gris">{date(m.created_at)}</p>{bubble(m)}</li>)}</ul>
@@ -232,13 +232,13 @@ export function Chat({ id, title, subtitle, listing, titleHref, initial, members
           <div ref={end} />
         </>}
       </div>
-      {error && <p role="alert" className="bg-terre-2 px-4 py-2 text-terre">{error}</p>}
+      {error && <p role="alert" className="bg-terre-2 px-4 py-2 text-rouille">{error}</p>}
       {status && <p role="status" className="bg-mais-2 px-4 py-2 text-sm">{status}</p>}
-      {!canWrite ? <p className="border-t border-trait bg-white p-4 text-center text-gris">Vous ne pouvez pas écrire dans cette conversation.</p> : (
-        <form onSubmit={send} className="flex items-end gap-1 border-t border-trait bg-white p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      {!canWrite ? <p className="border-t border-trait bg-carte p-4 text-center text-gris">Vous ne pouvez pas écrire dans cette conversation.</p> : (
+        <form onSubmit={send} className="flex items-end gap-1 border-t border-trait bg-carte p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
           {rec ? <>
             <button type="button" className="icon-btn" onClick={rec.cancel} aria-label="Annuler l’enregistrement"><X /></button>
-            <p role="status" className="flex min-h-11 flex-1 items-center gap-2 font-semibold text-terre"><span className="size-3 animate-pulse rounded-full bg-terre" /> Enregistrement {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</p>
+            <p role="status" className="flex min-h-11 flex-1 items-center gap-2 font-semibold text-rouille"><span className="size-3 animate-pulse rounded-full bg-terre" /> Enregistrement {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</p>
             <button type="button" className="btn-primary" onClick={rec.stop}><Square className="size-4 fill-current" /> Envoyer</button>
           </> : <>
             <label className="icon-btn cursor-pointer focus-within:outline-3 focus-within:outline-mais" aria-label="Joindre une photo, une vidéo ou un document">

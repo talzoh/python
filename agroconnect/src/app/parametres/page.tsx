@@ -11,7 +11,7 @@ import { DocumentPicker } from '@/components/uploads';
 import { Check, Field, Input, PageTitle, Select, Textarea } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'Paramètres' };
-const PREFS = { follow: 'Nouveaux abonnés', like: 'J’aime', comment: 'Commentaires', reply: 'Réponses à mes commentaires', answer: 'Réponses à mes questions', message: 'Messages privés', group: 'Activité des groupes', listing: 'Nouvelles annonces des membres suivis' } as const;
+const PREFS = { follow: 'Nouveaux abonnés', like: 'J’aime', comment: 'Commentaires', reply: 'Réponses à mes commentaires', answer: 'Réponses à mes questions', message: 'Messages privés', group: 'Activité des groupes', listing: 'Nouvelles annonces des membres suivis', order: 'Commandes' } as const;
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ motdepasse?: string }> }) {
   const me = await requireMe('/parametres');
@@ -26,6 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       {motdepasse && <p className="panel !bg-mais-2 font-medium">Choisissez votre nouveau mot de passe ci-dessous.</p>}
       <section className="panel"><h2 className={h}>Affichage et données</h2><ActionForm action={updateDisplay} submit="Enregistrer l’affichage">
         <Field label="Langue / Làkk" hint="Traduction wolof en cours : les textes non traduits restent en français."><Select name="langue" defaultValue={lang} options={{ fr: 'Français', wo: 'Wolof' }} /></Field>
+        <Field label="Thème"><Select name="theme" defaultValue={jar.get('theme')?.value ?? 'auto'} options={{ auto: 'Comme le téléphone', clair: 'Clair', sombre: 'Sombre' }} /></Field>
         <Check name="eco" defaultChecked={jar.get('eco')?.value === '1'} label="Économie de données" hint="Photos en basse définition, suite du fil chargée à la demande." />
       </ActionForm></section>
       <section className="panel" id="notifications"><h2 className={h}>Notifications et présence</h2><ActionForm action={updatePreferences} submit="Enregistrer mes préférences">
@@ -40,7 +41,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <ActionForm action={requestVerification} submit="Demander la vérification"><Field label="Présentez votre activité"><Textarea name="message" required minLength={10} maxLength={1000} placeholder="Exploitation, coopérative, numéro NINEA si vous en avez un…" /></Field><DocumentPicker /></ActionForm></>}
       </section>
       <section className="panel" id="mot-de-passe"><h2 className={h}>Mot de passe</h2><ActionForm action={changePassword} submit="Changer le mot de passe" resetOnOk><Field label="Nouveau mot de passe" hint="8 caractères minimum, avec des lettres et des chiffres."><Input name="password" type="password" autoComplete="new-password" minLength={8} required /></Field></ActionForm></section>
-      <section className="panel"><h2 className={h}>Supprimer mon compte</h2><p className="mb-4 text-gris">Vos publications, annonces, messages et votre carnet d’exploitation seront effacés définitivement.</p>
+      <section className="panel"><h2 className={h}>Supprimer mon compte</h2><p className="mb-4 text-gris">Vos publications, annonces, commandes, messages et votre carnet d’exploitation seront effacés définitivement.</p>
         <ActionForm action={deleteAccount} submit="Supprimer définitivement" button="btn-danger"><Field label="Tapez SUPPRIMER pour confirmer"><Input name="confirm" autoComplete="off" required /></Field></ActionForm></section>
     </div>
   );

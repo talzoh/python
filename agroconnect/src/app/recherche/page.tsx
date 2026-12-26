@@ -20,7 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
     ? await Promise.all([people(), fetchListings(sb, !!me, { q }), fetchPosts(sb, !!me, { q, kind: 'tutoriel' }), fetchPosts(sb, !!me, { q })])
     : [[], [], [], []];
   const h = 'px-4 text-xl font-bold sm:px-0';
-  const more = 'px-4 font-semibold text-foret-2 underline sm:px-0';
+  const more = 'px-4 font-semibold text-vert-2 underline sm:px-0';
   return (
     <div className="space-y-5">
       <PageTitle>Rechercher</PageTitle>

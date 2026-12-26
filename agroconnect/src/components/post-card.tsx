@@ -18,7 +18,7 @@ import { ConfirmButton } from './forms';
 import { ReportButton, useAuthGate } from './social-actions';
 
 const KIND_STYLE: Partial<Record<PostBase['kind'], string>> = {
-  question: 'bg-mais-2 text-[#6b4a00]', recolte: 'bg-mais-2 text-[#6b4a00]', tutoriel: 'bg-pousse-2 text-foret', conseil: 'bg-pousse-2 text-foret', elevage: 'bg-terre-2 text-terre',
+  question: 'bg-mais-2 text-ocre', recolte: 'bg-mais-2 text-ocre', tutoriel: 'bg-pousse-2 text-vert', conseil: 'bg-pousse-2 text-vert', elevage: 'bg-terre-2 text-rouille',
 };
 
 function Head({ p, children }: { p: PostBase; children?: React.ReactNode }) {
@@ -52,7 +52,7 @@ function Body({ p, full }: { p: PostBase; full?: boolean }) {
     {p.body && (
       <p className="whitespace-pre-wrap break-words leading-relaxed">
         {open || !long ? p.body : `${p.body.slice(0, 380).trimEnd()}… `}
-        {!open && long && <button type="button" className="font-semibold text-foret-2 underline" onClick={() => setOpen(true)}>Lire la suite</button>}
+        {!open && long && <button type="button" className="font-semibold text-vert-2 underline" onClick={() => setOpen(true)}>Lire la suite</button>}
       </p>
     )}
     {p.tutorial && !full && (
@@ -94,7 +94,7 @@ export function PostCard({ post, full, onRemoved }: { post: Post; full?: boolean
   const action = 'flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold text-gris hover:bg-fond';
 
   return (
-    <article className="border-y border-trait bg-white sm:rounded-xl sm:border" aria-label={`Publication de ${post.author.first_name} ${post.author.last_name}`}>
+    <article className="border-y border-trait bg-carte sm:rounded-xl sm:border" aria-label={`Publication de ${post.author.first_name} ${post.author.last_name}`}>
       <div className="space-y-3 p-4">
         <Head p={post}>
           <button type="button" className="icon-btn -mr-2 -mt-1" aria-expanded={menu} aria-label="Options de la publication" onClick={() => setMenu(!menu)}><Ellipsis /></button>
@@ -110,7 +110,7 @@ export function PostCard({ post, full, onRemoved }: { post: Post; full?: boolean
             }} />}
           </div>
         )}
-        {post.hidden_at && <p className="rounded-lg bg-terre-2 p-2 text-sm text-terre">Masquée par la modération : visible seulement par son auteur et l’équipe.</p>}
+        {post.hidden_at && <p className="rounded-lg bg-terre-2 p-2 text-sm text-rouille">Masquée par la modération : visible seulement par son auteur et l’équipe.</p>}
         <Body p={post} full={full} />
         {post.is_share && (post.shared ? (
           <div className="overflow-hidden rounded-lg border border-trait">
@@ -121,15 +121,15 @@ export function PostCard({ post, full, onRemoved }: { post: Post; full?: boolean
       </div>
       <Gallery media={post.media} alt={`Photo de ${post.author.first_name}`} />
       {post.kind === 'question' && post.accepted_comment_id && !full && (
-        <Link href={`/p/${post.id}`} className="flex items-center gap-2 px-4 pt-3 text-sm font-semibold text-foret-2"><CircleCheck className="size-4" /> Une réponse a été retenue</Link>
+        <Link href={`/p/${post.id}`} className="flex items-center gap-2 px-4 pt-3 text-sm font-semibold text-vert-2"><CircleCheck className="size-4" /> Une réponse a été retenue</Link>
       )}
       <div className="flex gap-1 px-2 py-1.5">
-        <button type="button" className={`${action} ${liked ? 'text-terre' : ''}`} aria-pressed={liked} aria-label={`${t('J’aime')} (${likes})`} onClick={() => toggle('post_likes', liked)}>
+        <button type="button" className={`${action} ${liked ? 'text-rouille' : ''}`} aria-pressed={liked} aria-label={`${t('J’aime')} (${likes})`} onClick={() => toggle('post_likes', liked)}>
           <Heart className={`size-5 ${liked ? 'fill-current' : ''}`} /> {count(likes)}
         </button>
         <Link href={`/p/${post.id}#commentaires`} className={action} aria-label={`${t('Commenter')} (${post.comments_count})`}><MessageCircle className="size-5" /> {count(post.comments_count)}</Link>
         <button type="button" className={action} aria-expanded={share} aria-label={`${t('Partager')} (${post.shares_count})`} onClick={() => setShare(!share)}><Share2 className="size-5" /> {count(post.shares_count)}</button>
-        <button type="button" className={`${action} ${saved ? 'text-foret' : ''}`} aria-pressed={saved} aria-label={t('Enregistrer')} onClick={() => toggle('post_saves', saved)}><Bookmark className={`size-5 ${saved ? 'fill-current' : ''}`} /></button>
+        <button type="button" className={`${action} ${saved ? 'text-vert' : ''}`} aria-pressed={saved} aria-label={t('Enregistrer')} onClick={() => toggle('post_saves', saved)}><Bookmark className={`size-5 ${saved ? 'fill-current' : ''}`} /></button>
       </div>
       {share && (
         <div className="flex flex-wrap gap-2 border-t border-trait p-3">
@@ -137,7 +137,7 @@ export function PostCard({ post, full, onRemoved }: { post: Post; full?: boolean
           <button type="button" className="btn-line" onClick={external}>WhatsApp, SMS, lien…</button>
         </div>
       )}
-      {note && <p role="status" className="px-4 pb-3 text-sm text-terre">{note}</p>}
+      {note && <p role="status" className="px-4 pb-3 text-sm text-rouille">{note}</p>}
     </article>
   );
 }

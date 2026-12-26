@@ -26,7 +26,7 @@ function More({ load, busy, error }: { load: () => void; busy: boolean; error?: 
   }, [eco]);
   return (
     <div className="px-4 py-2 text-center sm:px-0">
-      {error && <p role="alert" className="mb-2 text-terre">{error}</p>}
+      {error && <p role="alert" className="mb-2 text-rouille">{error}</p>}
       <button ref={ref} type="button" className="btn-line w-full" disabled={busy} onClick={load}>{busy ? 'Chargement…' : t('Voir plus')}</button>
     </div>
   );
@@ -73,28 +73,28 @@ export function FavButton({ id, faved, className = '' }: { id: string; faved: bo
     const { error } = on ? await q.delete().eq('listing_id', id).eq('user_id', meId!) : await q.insert({ listing_id: id });
     if (error && error.code !== '23505') setOn(on);
   }
-  return <button type="button" onClick={toggle} aria-pressed={on} aria-label={on ? 'Retirer des favoris' : 'Ajouter aux favoris'} className={`icon-btn bg-white ${on ? 'text-terre' : ''} ${className}`}><Heart className={`size-5 ${on ? 'fill-current' : ''}`} /></button>;
+  return <button type="button" onClick={toggle} aria-pressed={on} aria-label={on ? 'Retirer des favoris' : 'Ajouter aux favoris'} className={`icon-btn bg-carte ${on ? 'text-rouille' : ''} ${className}`}><Heart className={`size-5 ${on ? 'fill-current' : ''}`} /></button>;
 }
 
 export function ListingTile({ l }: { l: ListingCard }) {
   const cover = l.media[0];
   const sponsored = l.sponsored_until && l.sponsored_until > new Date().toISOString();
   return (
-    <li className="relative flex flex-col overflow-hidden rounded-xl border border-trait bg-white">
+    <li className="relative flex flex-col overflow-hidden rounded-xl border border-trait bg-carte">
       <Link href={`/marketplace/${l.id}`} className="flex flex-1 flex-col">
         <div className="aspect-[4/3] bg-pousse-2">
           {cover ? <Photo m={cover.kind === 'video' ? { ...cover, path: cover.thumb_path ?? cover.path } : cover} className="size-full object-cover" />
-            : <span className="flex size-full items-center justify-center p-3 text-center text-sm font-medium text-foret">{l.category.name_fr}</span>}
+            : <span className="flex size-full items-center justify-center p-3 text-center text-sm font-medium text-vert">{l.category.name_fr}</span>}
         </div>
         <div className="flex flex-1 flex-col gap-1 p-3">
-          <p className="font-display text-lg font-bold leading-tight text-foret">{xof(l.price_xof)}<span className="text-sm font-medium text-gris"> / {l.unit}</span></p>
+          <p className="font-display text-lg font-bold leading-tight text-vert">{xof(l.price_xof)}<span className="text-sm font-medium text-gris"> / {l.unit}</span></p>
           <h3 className="line-clamp-2 font-sans font-medium leading-snug">{l.title}</h3>
           <p className="mt-auto flex items-center gap-1 pt-1 text-sm text-gris"><MapPin className="size-3.5 shrink-0" />{l.commune ? `${l.commune}, ` : ''}{l.region?.name}</p>
           <p className="text-sm text-gris">{l.quantity > 0 ? `Stock : ${qty(l.quantity, l.unit)}` : 'Rupture de stock'}</p>
           <p className="flex flex-wrap gap-1 empty:hidden">
-            {sponsored && <span className="tag bg-mais-2 text-[#6b4a00]">Sponsorisé</span>}
-            {l.negotiable && <span className="tag bg-pousse-2 text-foret">Négociable</span>}
-            {l.status !== 'active' && <span className="tag bg-terre-2 text-terre">{LISTING_STATUS[l.status]}</span>}
+            {sponsored && <span className="tag bg-mais-2 text-ocre">Sponsorisé</span>}
+            {l.negotiable && <span className="tag bg-pousse-2 text-vert">Négociable</span>}
+            {l.status !== 'active' && <span className="tag bg-terre-2 text-rouille">{LISTING_STATUS[l.status]}</span>}
           </p>
         </div>
       </Link>

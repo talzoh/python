@@ -9,6 +9,9 @@ export const POST_KINDS: Record<Enums<'post_kind'>, string> = {
 };
 export const UNITS = ['kg', 'tonne', 'sac', 'pièce', 'tête', 'litre', 'bidon', 'caisse', 'botte', 'lot'];
 export const LISTING_STATUS: Record<Enums<'listing_status'>, string> = { active: 'En ligne', paused: 'En pause', sold: 'Vendue' };
+export const ORDER_STATUS: Record<Enums<'order_status'>, string> = { en_attente: 'En attente', confirmee: 'Confirmée', livree: 'Remise', refusee: 'Refusée', annulee: 'Annulée' };
+export const DELIVERY: Record<Enums<'order_delivery'>, string> = { retrait: 'Retrait chez le vendeur', livraison: 'Livraison' };
+export const WHOLE_UNITS = UNITS.filter((u) => !['kg', 'tonne', 'litre'].includes(u));
 export const VISIBILITY: Record<Enums<'contact_visibility'>, string> = {
   private: 'Moi uniquement', mutual: 'Membres que je suis et qui me suivent', members: 'Tous les membres connectés',
 };

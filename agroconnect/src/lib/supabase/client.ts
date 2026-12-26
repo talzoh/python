@@ -18,6 +18,9 @@ export function listen(name: string, setup: (c: RealtimeChannel) => RealtimeChan
     await sb.realtime.setAuth(data.session.access_token);
     if (closed) return;
     channel = setup(sb.channel(name));
+    // « SUBSCRIBED » précède l'écoute réelle de la base, parfois de plusieurs secondes : on relit
+    // aussi quand elle confirme, pour ne perdre aucun changement survenu entre les deux.
+    channel.on('system', {}, (m: { extension?: string; status?: string }) => { if (m.extension === 'postgres_changes' && m.status === 'ok') onReady?.(); });
     channel.subscribe((s) => { if (s === 'SUBSCRIBED') onReady?.(); });
   });
   return () => { closed = true; if (channel) void sb.removeChannel(channel); };

@@ -24,11 +24,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Q> 
   return (
     <div className="space-y-3">
       <PageTitle action={<Link href="/marketplace/nouvelle" className="btn-mais">{translate(lang)('Vendre')}</Link>}>{translate(lang)('Marketplace')}</PageTitle>
-      {me && <p className="flex gap-4 px-4 font-semibold text-foret-2 sm:px-0"><Link className="underline" href="/marketplace/mes-annonces">Mes annonces</Link><Link className="underline" href="/marketplace/favoris">Mes favoris</Link></p>}
+      {me && <p className="flex flex-wrap gap-x-4 gap-y-1 px-4 font-semibold text-vert-2 sm:px-0"><Link className="underline" href="/marketplace/mes-annonces">Mes annonces</Link><Link className="underline" href="/marketplace/favoris">Mes favoris</Link><Link className="underline" href="/marketplace/commandes">Mes commandes</Link></p>}
       <form role="search" className="space-y-3 px-3 sm:px-0">
         {filter.category && <input type="hidden" name="categorie" value={filter.category} />}
         <div className="flex gap-2"><input className="input" type="search" name="q" defaultValue={q.q} aria-label="Rechercher un produit" placeholder="Mil, mouton, motopompe…" /><button className="btn-primary">{translate(lang)('Rechercher')}</button></div>
-        <details open={active > 0} className="rounded-lg border border-trait bg-white">
+        <details open={active > 0} className="rounded-lg border border-trait bg-carte">
           <summary className="flex min-h-11 items-center px-3 font-semibold">Filtrer et trier{active > 0 && ` (${active})`}</summary>
           <div className="grid gap-3 p-3 sm:grid-cols-4">
             <Field label="Région"><Select name="region" defaultValue={q.region ?? ''} placeholder="Toutes" options={regions.map((r) => [String(r.id), r.name])} /></Field>

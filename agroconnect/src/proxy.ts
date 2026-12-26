@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 
-const PRIVATE = /^\/(publier|messages|exploitation|notifications|parametres|enregistrements|profil$|profil\/modifier|menu|admin|marketplace\/(nouvelle|mes-annonces|favoris)|marketplace\/[^/]+\/modifier|formations\/nouvelle)/;
+const PRIVATE = /^\/(publier|messages|exploitation|notifications|parametres|enregistrements|profil$|profil\/modifier|menu|admin|marketplace\/(nouvelle|mes-annonces|favoris|commandes)|marketplace\/[^/]+\/(modifier|commander)|formations\/nouvelle)/;
 
 function csp(nonce: string) {
   const api = process.env.NEXT_PUBLIC_SUPABASE_URL!;

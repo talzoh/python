@@ -23,8 +23,8 @@ test('annonce : publier, filtrer, favori, contacter, stock, supprimer', async ({
   await pa.getByLabel('Prix maximum').fill('300000');
   await pa.getByRole('button', { name: 'Appliquer les filtres' }).click();
   await expect(pa.locator('#contenu').getByText('Aucune annonce ne correspond')).toBeVisible();
-  await pa.getByLabel('Prix maximum').fill('400000');
-  await pa.locator('[name=region_id],select[name=region]').selectOption({ label: 'Thiès' });
+  await pa.locator('#contenu').getByLabel('Prix maximum').filter({ visible: true }).fill('400000');
+  await pa.locator('select[name=region]').filter({ visible: true }).selectOption({ label: 'Thiès' });
   await pa.getByRole('button', { name: 'Appliquer les filtres' }).click();
   await pa.getByRole('button', { name: 'Ajouter aux favoris' }).click();
   await expect(pa.getByRole('button', { name: 'Retirer des favoris' })).toBeVisible();

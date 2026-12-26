@@ -34,7 +34,7 @@ function Editor({ postId, parentId, onDone, autoFocus }: { postId: string; paren
     <form onSubmit={send} className="space-y-2">
       <textarea className="input" rows={2} maxLength={2000} value={body} onChange={(e) => setBody(e.target.value)} autoFocus={autoFocus}
         aria-label={parentId ? 'Votre réponse' : 'Votre commentaire'} placeholder={parentId ? 'Votre réponse' : 'Partagez votre expérience ou répondez'} />
-      {error && <p role="alert" className="text-sm text-terre">{error}</p>}
+      {error && <p role="alert" className="text-sm text-rouille">{error}</p>}
       <button className="btn-primary" disabled={busy || !body.trim()}>{busy ? 'Envoi…' : parentId ? t('Répondre') : t('Commenter')}</button>
     </form>
   );
@@ -54,14 +54,14 @@ export function Comments({ postId, comments, isQuestion, postAuthor, accepted }:
   }
   const row = (c: Comment, reply: boolean) => {
     const best = c.id === accepted;
-    const link = 'min-h-9 text-sm font-semibold text-gris hover:text-foret';
+    const link = 'min-h-9 text-sm font-semibold text-gris hover:text-vert';
     return (
       <div className={`flex gap-3 ${best ? 'rounded-lg bg-pousse-2 p-3' : ''}`}>
         <Avatar p={c.author} size={reply ? 30 : 38} />
         <div className="min-w-0 flex-1">
           <p className="leading-snug"><Name p={c.author} /> <time className="text-sm text-gris" dateTime={c.created_at} suppressHydrationWarning>{ago(c.created_at)}</time></p>
-          {best && <p className="flex items-center gap-1 text-sm font-semibold text-foret-2"><CircleCheck className="size-4" /> Réponse retenue</p>}
-          {c.hidden_at && <p className="text-sm text-terre">Masqué par la modération</p>}
+          {best && <p className="flex items-center gap-1 text-sm font-semibold text-vert-2"><CircleCheck className="size-4" /> Réponse retenue</p>}
+          {c.hidden_at && <p className="text-sm text-rouille">Masqué par la modération</p>}
           <p className="whitespace-pre-wrap break-words">{c.body}</p>
           <div className="flex flex-wrap items-center gap-x-4">
             <button type="button" className={link} onClick={() => setReplyTo(replyTo === c.id ? undefined : c.id)}>{t('Répondre')}</button>
@@ -86,7 +86,7 @@ export function Comments({ postId, comments, isQuestion, postAuthor, accepted }:
     <section id="commentaires" className="panel mt-3 space-y-5">
       <h2 className="text-lg font-bold">{isQuestion ? 'Réponses' : 'Commentaires'}</h2>
       <Editor postId={postId} />
-      {error && <p role="alert" className="text-terre">{error}</p>}
+      {error && <p role="alert" className="text-rouille">{error}</p>}
       {roots.length === 0 && <p className="text-gris">{isQuestion ? 'Personne n’a encore répondu. Votre expérience peut aider.' : 'Aucun commentaire pour le moment.'}</p>}
       <ul className="space-y-5">
         {roots.map((c) => (

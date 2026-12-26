@@ -35,6 +35,9 @@ Le navigateur parle directement à Supabase. Toute règle d’accès est donc da
 | `…0800_donnees_reference` | 14 régions, 46 départements, catégories, groupes communautaires |
 
 Un **tutoriel est une publication enrichie** : il hérite sans code supplémentaire des commentaires, j’aime, partages, recherche et signalements.
+| `…0900_commandes` | commandes en espèces, suivi, retrait et retour du stock |
+
+**Commandes** : aucune écriture directe, tout passe par `place_order` et `set_order_status`. La base fige le prix, calcule le total et vérifie chaque étape. Le stock ne baisse qu’à la confirmation du vendeur (une fausse commande ne bloque rien) et revient si la vente est annulée. Téléphone et lieu de livraison sont effacés si elle n’aboutit pas.
 
 ## Connexions faibles
 
@@ -47,7 +50,7 @@ Un **tutoriel est une publication enrichie** : il hérite sans code supplémenta
 
 ## Ajouter Wave et Orange Money
 
-1. Tables `orders` (annonce, acheteur, quantité, montant figé, état) et `payments` (fournisseur, référence externe unique, montant, état), sans aucun droit d’écriture pour les membres.
+1. La table `orders` existe déjà. Ajouter `payments` (fournisseur, référence externe unique, montant, état), reliée à la commande, sans aucun droit d’écriture pour les membres.
 2. Une Edge Function par fournisseur crée le paiement ; une autre reçoit le webhook, vérifie la signature, puis fait avancer la commande de façon idempotente. Les clés restent dans les secrets Supabase.
 3. La commission se calcule à la création de la commande, côté base.
 

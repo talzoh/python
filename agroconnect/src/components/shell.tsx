@@ -52,7 +52,7 @@ function Offline() {
     addEventListener('online', f); addEventListener('offline', f);
     return () => { removeEventListener('online', f); removeEventListener('offline', f); };
   }, []);
-  return off ? <p role="status" className="flex items-center justify-center gap-2 bg-mais px-4 py-2 text-sm font-semibold"><WifiOff className="size-4" /> Hors connexion : vos actions ne seront pas envoyées.</p> : null;
+  return off ? <p role="status" className="flex items-center justify-center gap-2 bg-mais text-[#17231c] px-4 py-2 text-sm font-semibold"><WifiOff className="size-4" /> Hors connexion : vos actions ne seront pas envoyées.</p> : null;
 }
 
 export function Shell({ me, children }: { me: { first_name: string; last_name: string; avatar_path: string | null; suspended: boolean } | null; children: ReactNode }) {
@@ -65,12 +65,12 @@ export function Shell({ me, children }: { me: { first_name: string; last_name: s
   return (
     <div className="lg:grid lg:grid-cols-[16rem_1fr]">
       <a href="#contenu" className="btn-mais fixed left-2 top-2 z-50 -translate-y-24 focus:translate-y-0">Aller au contenu</a>
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-trait bg-white p-4 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-trait bg-carte p-4 lg:flex">
         <Link href="/" aria-label="AgroLink, accueil" className="mb-6 px-2"><Logo /></Link>
         <nav aria-label="Navigation principale" className="space-y-1">
           {NAV.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} aria-current={isOn(path, href) ? 'page' : undefined}
-              className="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-encre hover:bg-fond aria-[current=page]:bg-pousse-2 aria-[current=page]:font-bold aria-[current=page]:text-foret">
+              className="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-encre hover:bg-fond aria-[current=page]:bg-pousse-2 aria-[current=page]:font-bold aria-[current=page]:text-vert">
               <Icon className="size-5" /> {t(label)} {badge(href) > 0 && <Badge n={badge(href)} />}
             </Link>
           ))}
@@ -79,7 +79,7 @@ export function Shell({ me, children }: { me: { first_name: string; last_name: s
         {me && <Link href="/publier" className="btn-mais mt-6">{t('Publier')}</Link>}
       </aside>
       <div className="min-w-0">
-        <header className={`sticky top-0 z-30 border-b border-trait bg-white ${inChat ? 'hidden lg:block' : ''}`}>
+        <header className={`sticky top-0 z-30 border-b border-trait bg-carte ${inChat ? 'hidden lg:block' : ''}`}>
           <Offline />
           <div className="mx-auto flex h-14 max-w-5xl items-center gap-1 px-3">
             <Link href="/" aria-label="AgroLink, accueil" className="lg:hidden"><Logo /></Link>
@@ -100,10 +100,10 @@ export function Shell({ me, children }: { me: { first_name: string; last_name: s
         <main id="contenu" className={`mx-auto ${wide ? 'max-w-5xl' : 'max-w-2xl'} ${inChat ? '' : 'pb-24 sm:px-4 sm:pt-2 lg:pb-10'}`}>{children}</main>
       </div>
       {!inChat && (
-        <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-trait bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-trait bg-carte pb-[env(safe-area-inset-bottom)] lg:hidden">
           {[NAV[0]!, NAV[1]!, NAV[2]!, NAV[4]!, { href: '/menu', label: 'Menu', icon: Menu }].map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} aria-current={isOn(path, href) ? 'page' : undefined}
-              className="relative flex min-h-15 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-semibold text-gris aria-[current=page]:text-foret">
+              className="relative flex min-h-15 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-semibold text-gris aria-[current=page]:text-vert">
               <span className={`flex h-7 w-12 items-center justify-center rounded-full ${isOn(path, href) ? 'bg-pousse-2' : ''}`}><Icon className="size-5.5" /></span>
               {t(label)}
               {badge(href) > 0 && <span className="absolute right-1/2 top-1 translate-x-6"><Badge n={badge(href)} /></span>}

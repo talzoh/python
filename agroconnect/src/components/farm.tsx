@@ -11,7 +11,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 type Opt = [string, string][];
 
 function Drawer({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
-  return <details open={open} className="panel group !p-0"><summary className="flex min-h-14 items-center justify-between px-4 font-semibold text-foret">{title}<span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span></summary><div className="border-t border-trait p-4">{children}</div></details>;
+  return <details open={open} className="panel group !p-0"><summary className="flex min-h-14 items-center justify-between px-4 font-semibold text-vert">{title}<span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span></summary><div className="border-t border-trait p-4">{children}</div></details>;
 }
 const g2 = 'grid gap-4 sm:grid-cols-2';
 

@@ -72,6 +72,56 @@ update listings set show_phone = true;
 select pg_temp.login('b');
 select isnt(listing_phone((select id from listings)), null, 'téléphone visible si le vendeur l''accepte');
 
+-- ── Commandes ── (vendeur a, acheteuse b, tiers c)
+create temp table o (k text, id uuid); grant all on o to authenticated;
+create function pg_temp.stock() returns numeric language sql as $$ select quantity from listings where title = 'Mil souna' $$;
+create function pg_temp.o(n text) returns uuid language sql as $$ select id from o where k = n $$;
+select pg_temp.login('a');
+select throws_ok($$ select place_order((select id from listings), 10, 250, 'retrait') $$, 'P0001', 'OWN_LISTING', 'on ne commande pas sa propre annonce');
+select pg_temp.login('b');
+select throws_ok($$ select place_order((select id from listings), 501, 250, 'retrait') $$, 'P0001', 'OUT_OF_STOCK', 'pas plus que le stock');
+select throws_ok($$ select place_order((select id from listings), 10, 1, 'retrait') $$, 'P0001', 'PRICE_CHANGED', 'prix imposé par l''annonce');
+select throws_ok($$ select place_order((select id from listings), -5, 250, 'retrait') $$, 'P0001', 'INVALID_QUANTITY', 'quantité négative refusée');
+select throws_ok($$ select place_order((select id from listings), 'NaN', 250, 'retrait') $$, 'P0001', null, 'quantité NaN refusée');
+select throws_ok($$ select place_order((select id from listings), 10, 250, 'livraison') $$, '23514', null, 'livraison : lieu obligatoire');
+select throws_ok($$ insert into orders (buyer_id, seller_id, title, unit, price_xof, quantity, total_xof, delivery) values (pg_temp.u('b'), pg_temp.u('a'), 'x', 'kg', 1, 1, 1, 'retrait') $$, '42501', null, 'pas d''écriture directe');
+insert into o select '1', place_order((select id from listings), 100.5, 250, 'livraison', 'Marché de Kaolack', '+221770000000');
+select is((select total_xof || '/' || status from orders), '25125/en_attente', 'total calculé par la base');
+select is(pg_temp.stock(), 500.00, 'une demande ne bloque pas le stock');
+select throws_ok($$ select place_order((select id from listings), 1, 250, 'retrait') $$, '23505', null, 'une seule demande en attente par annonce');
+select throws_ok($$ select set_order_status(pg_temp.o('1'), 'confirmee') $$, 'P0001', 'ORDER_CHANGED', 'l''acheteur ne confirme pas lui-même');
+select throws_ok($$ update orders set total_xof = 1 $$, '42501', null, 'montant non modifiable');
+select pg_temp.login('c');
+select is((select count(*)::int from orders), 0, 'commande invisible pour un tiers');
+select throws_ok($$ select set_order_status(pg_temp.o('1'), 'annulee') $$, 'P0001', 'NOT_FOUND', 'un tiers n''y touche pas');
+select pg_temp.login('d');
+select is((select count(*)::int from orders), 0, 'ni la modération');
+select pg_temp.login('a');
+select is((select count(*)::int from notifications where type::text = 'order'), 1, 'vendeur prévenu');
+select throws_ok($$ select set_order_status(pg_temp.o('1'), 'livree') $$, 'P0001', 'ORDER_CHANGED', 'pas de remise avant confirmation');
+select set_order_status(pg_temp.o('1'), 'confirmee');
+select is(pg_temp.stock(), 399.50, 'confirmer retire du stock');
+select throws_ok($$ select set_order_status(pg_temp.o('1'), 'confirmee') $$, 'P0001', 'ORDER_CHANGED', 'pas de double confirmation');
+select pg_temp.login('b');
+select set_order_status(pg_temp.o('1'), 'annulee');
+select is(pg_temp.stock(), 500.00, 'annuler rétablit le stock');
+select is((select coalesce(buyer_phone, '-') || coalesce(place, '-') from orders), '--', 'téléphone et lieu effacés après annulation');
+insert into o select '2', place_order((select id from listings), 400, 250, 'retrait');
+select pg_temp.login('c');
+insert into o select '3', place_order((select id from listings), 400, 250, 'retrait');
+select pg_temp.login('a');
+select set_order_status(pg_temp.o('2'), 'confirmee');
+select throws_ok($$ select set_order_status(pg_temp.o('3'), 'confirmee') $$, 'P0001', 'OUT_OF_STOCK', 'pas de survente');
+select set_order_status(pg_temp.o('3'), 'refusee');
+select set_order_status(pg_temp.o('2'), 'livree');
+select throws_ok($$ select set_order_status(pg_temp.o('2'), 'annulee') $$, 'P0001', 'ORDER_CHANGED', 'commande remise : définitive');
+select is(pg_temp.stock(), 100.00, 'stock final exact');
+select pg_temp.login('b');
+insert into o select '4', place_order((select id from listings), 50, 250, 'retrait');
+select pg_temp.login('a');
+select set_order_status(pg_temp.o('4'), 'confirmee');
+
+select pg_temp.login('b');
 -- ── Messagerie ──
 create temp table conv as select start_direct_conversation(pg_temp.u('a'), (select id from listings)) id;
 select is(start_direct_conversation(pg_temp.u('a'), (select id from listings)), (select id from conv), 'conversation unique par annonce');
@@ -118,6 +168,7 @@ insert into blocks (blocked_id) values (pg_temp.u('b'));
 select is((select count(*)::int from follows), 0, 'bloquer rompt l''abonnement');
 select pg_temp.login('b');
 select is((select count(*)::int from posts where author_id = pg_temp.u('a')), 0, 'bloqué : ne voit plus les publications');
+select throws_ok($$ select place_order((select post from ids offset 1), 1, 250, 'retrait') $$, 'P0001', 'NOT_FOUND', 'bloqué : ne commande plus');
 select throws_ok($$ insert into messages (conversation_id, body) select id, 'insiste' from conv $$, '42501', null, 'bloqué : ne peut plus écrire');
 select throws_ok($$ insert into follows (followed_id) values (pg_temp.u('a')) $$, '42501', null, 'bloqué : ne peut plus suivre');
 
@@ -149,6 +200,7 @@ reset role; select set_config('role', 'anon', true), set_config('request.jwt.cla
 select lives_ok('select count(*) from ' || t, 'anonyme lit ' || t) from unnest(array['posts','profiles','comments','tutorials','post_media','listings','listing_media','categories','regions','departments']) t;
 select throws_ok($$ select * from profile_contacts $$, '42501', null, 'anonyme : pas de coordonnées');
 select throws_ok($$ select * from messages $$, '42501', null, 'anonyme : pas de messages');
+select throws_ok($$ select * from orders $$, '42501', null, 'anonyme : pas de commandes');
 select throws_ok($$ insert into posts (body) values ('x') $$, '42501', null, 'anonyme : pas d''écriture');
 select throws_ok($$ select delete_my_account() $$, '42501', null, 'anonyme : aucune RPC');
 
@@ -156,6 +208,7 @@ select throws_ok($$ select delete_my_account() $$, '42501', null, 'anonyme : auc
 reset role; select pg_temp.login('b');
 select lives_ok($$ select delete_my_account() $$, 'supprimer son compte');
 reset role;
+select is(pg_temp.stock(), 100.00, 'compte acheteur supprimé : stock rendu');
 select is((select count(*)::int from profiles where id = pg_temp.u('b')) + (select count(*)::int from messages), 0, 'données effacées');
 select is((select count(*)::int from pg_tables where schemaname = 'public' and not rowsecurity), 0, 'RLS active sur toutes les tables');
 select * from finish();

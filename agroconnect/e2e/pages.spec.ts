@@ -1,7 +1,7 @@
 import { expect, login, makeUser, root, test } from './helpers';
 
 const PUBLIC = ['/', '/connexion', '/inscription', '/mot-de-passe-oublie', '/marketplace', '/formations', '/communaute', '/communaute?vue=membres', '/communaute?vue=groupes', '/recherche?q=mil', '/regles', '/hors-ligne', '/p/inexistant'];
-const MEMBER = ['/', '/publier', '/communaute?vue=groupes', '/marketplace/nouvelle', '/marketplace/mes-annonces', '/marketplace/favoris', '/formations/nouvelle', '/messages', '/messages/nouveau', '/notifications', '/menu', '/enregistrements', '/parametres', '/profil/modifier', '/profil', '/exploitation', '/exploitation/cultures', '/exploitation/animaux', '/exploitation/finances'];
+const MEMBER = ['/', '/publier', '/communaute?vue=groupes', '/marketplace/nouvelle', '/marketplace/mes-annonces', '/marketplace/favoris', '/marketplace/commandes', '/marketplace/commandes?vue=ventes', '/formations/nouvelle', '/messages', '/messages/nouveau', '/notifications', '/menu', '/enregistrements', '/parametres', '/profil/modifier', '/profil', '/exploitation', '/exploitation/cultures', '/exploitation/animaux', '/exploitation/finances'];
 const ADMIN = ['/admin', '/admin/signalements', '/admin/verifications', '/admin/utilisateurs', '/admin/contenus', '/admin/categories', '/admin/journal'];
 
 for (const [who, list] of [['visiteur', PUBLIC], ['membre', MEMBER], ['admin', ADMIN]] as const) {

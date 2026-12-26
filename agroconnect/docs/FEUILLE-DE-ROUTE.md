@@ -2,7 +2,7 @@
 
 ## Livré dans le MVP
 
-Inscription et profils, confidentialité, vérification ; fil, photos, vidéos, commentaires, partages ; questions avec réponse retenue ; tutoriels ; marché avec filtres, stock et favoris ; messagerie en temps réel, vocaux, documents, groupes ; carnet cultures, élevage et finances ; notifications dans l’application ; administration ; annonces sponsorisées (activées par un admin).
+Inscription et profils, confidentialité, vérification ; fil, photos, vidéos, commentaires, partages ; questions avec réponse retenue ; tutoriels ; marché avec filtres, stock et favoris ; commandes payées en espèces à la remise ; liste de démarrage ; thème clair ou sombre ; messagerie en temps réel, vocaux, documents, groupes ; carnet cultures, élevage et finances ; notifications dans l’application ; administration ; annonces sponsorisées (activées par un admin).
 
 ## Limites connues
 

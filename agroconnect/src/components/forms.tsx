@@ -9,8 +9,8 @@ import { Field, Input, Select } from './ui';
 export function Notice({ state }: { state: State }) {
   if (!state?.error && !state?.ok) return null;
   return state.error
-    ? <p role="alert" className="flex gap-2 rounded-lg bg-terre-2 p-3 text-terre"><TriangleAlert className="size-5 shrink-0" />{state.error}</p>
-    : <p role="status" className="flex gap-2 rounded-lg bg-pousse-2 p-3 text-foret"><CircleCheck className="size-5 shrink-0" />{state.ok}</p>;
+    ? <p role="alert" className="flex gap-2 rounded-lg bg-terre-2 p-3 text-rouille"><TriangleAlert className="size-5 shrink-0" />{state.error}</p>
+    : <p role="status" className="flex gap-2 rounded-lg bg-pousse-2 p-3 text-vert"><CircleCheck className="size-5 shrink-0" />{state.ok}</p>;
 }
 
 /**
@@ -33,9 +33,9 @@ export function ActionForm({ action, submit, children, className = 'space-y-4', 
   );
 }
 
-/** Suppression en deux temps, sans boîte de dialogue bloquante. */
-export function ConfirmButton({ action, label, confirm, className = 'btn-danger', to, icon }: {
-  action: () => Promise<State>; label: string; confirm: string; className?: string; to?: string; icon?: ReactNode;
+/** Action définitive en deux temps, sans boîte de dialogue bloquante. */
+export function ConfirmButton({ action, label, confirm, yes = 'Oui', className = 'btn-danger', to, icon }: {
+  action: () => Promise<State>; label: string; confirm: string; yes?: string; className?: string; to?: string; icon?: ReactNode;
 }) {
   const [step, setStep] = useState<'idle' | 'ask' | 'run'>('idle');
   const [error, setError] = useState<string>();
@@ -50,12 +50,12 @@ export function ConfirmButton({ action, label, confirm, className = 'btn-danger'
   }
   if (step === 'idle') return <>
     <button type="button" className={className} onClick={() => setStep('ask')} aria-label={icon ? label : undefined}>{icon ?? label}</button>
-    {error && <span role="alert" className="text-sm text-terre">{error}</span>}
+    {error && <span role="alert" className="text-sm text-rouille">{error}</span>}
   </>;
   return (
     <span className="inline-flex flex-wrap items-center gap-2" role="group" aria-label={confirm}>
       <span className="text-sm font-medium">{confirm}</span>
-      <button type="button" className="btn-danger" disabled={step === 'run'} onClick={run}>{step === 'run' ? 'Un instant…' : 'Oui'}</button>
+      <button type="button" className="btn-danger" disabled={step === 'run'} onClick={run}>{step === 'run' ? 'Un instant…' : yes}</button>
       <button type="button" className="btn-line" disabled={step === 'run'} onClick={() => setStep('idle')}>Non</button>
     </span>
   );
@@ -84,7 +84,7 @@ export function LinesField({ name, label, placeholder, ordered }: { name: string
       <div className="space-y-2">
         {rows.map((id, i) => (
           <div key={id} className="flex items-start gap-2">
-            {ordered && <span className="mt-2 w-6 shrink-0 text-right font-display font-bold text-terre">{i + 1}</span>}
+            {ordered && <span className="mt-2 w-6 shrink-0 text-right font-display font-bold text-rouille">{i + 1}</span>}
             {ordered
               ? <textarea name={name} rows={2} maxLength={1000} className="input" placeholder={placeholder} aria-label={`${label} ${i + 1}`} />
               : <Input name={name} maxLength={200} placeholder={placeholder} aria-label={`${label} ${i + 1}`} />}

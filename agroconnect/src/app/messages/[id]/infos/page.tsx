@@ -25,9 +25,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <div className="space-y-3">
       <PageTitle back={`/messages/${id}`}>{c.title ?? 'Conversation'}</PageTitle>
-      {listing && <p className="panel">À propos de l’annonce <Link className="font-semibold text-foret-2 underline" href={`/marketplace/${listing.id}`}>{listing.title}</Link></p>}
+      {listing && <p className="panel">À propos de l’annonce <Link className="font-semibold text-vert-2 underline" href={`/marketplace/${listing.id}`}>{listing.title}</Link></p>}
       <section className="panel"><h2 className="mb-2 text-lg font-bold">{c.members_count} membres</h2>
-        <ul className="divide-y divide-trait">{members.map((m) => <li key={m.user_id} className="flex items-center gap-3 py-2">{m.profile ? <><Avatar p={m.profile} /><Name p={m.profile} /></> : <span className="text-gris">Membre indisponible</span>}{m.is_owner && <span className="tag bg-pousse-2 text-foret">Responsable</span>}</li>)}</ul>
+        <ul className="divide-y divide-trait">{members.map((m) => <li key={m.user_id} className="flex items-center gap-3 py-2">{m.profile ? <><Avatar p={m.profile} /><Name p={m.profile} /></> : <span className="text-gris">Membre indisponible</span>}{m.is_owner && <span className="tag bg-pousse-2 text-vert">Responsable</span>}</li>)}</ul>
       </section>
       {owner && c.kind === 'group' && <section className="panel"><ActionForm action={addMembers} submit="Ajouter au groupe"><input type="hidden" name="conversation" value={id} /><MemberPicker exclude={members.map((m) => m.user_id)} /></ActionForm></section>}
       {c.kind !== 'direct' && <section className="panel"><ActionForm action={leaveConversation} submit="Quitter le groupe" button="btn-danger"><input type="hidden" name="conversation" value={id} /></ActionForm></section>}

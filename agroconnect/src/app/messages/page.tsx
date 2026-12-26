@@ -33,10 +33,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
     )) : list.length === 0 ? <Empty action={<Link href="/communaute?vue=groupes" className="btn-primary">Voir les groupes</Link>}>Aucune conversation. Écrivez à un vendeur ou rejoignez le groupe de votre région.</Empty> : (
       <ul className="panel divide-y divide-trait !px-0 !py-0">{list.map((c) => (
         <li key={c.id}><Link href={`/messages/${c.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-fond">
-          {c.other_id ? <Avatar size={48} p={{ first_name: c.other_first_name, last_name: c.other_last_name, avatar_path: c.other_avatar }} /> : <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-mais-2 text-terre"><Users /></span>}
+          {c.other_id ? <Avatar size={48} p={{ first_name: c.other_first_name, last_name: c.other_last_name, avatar_path: c.other_avatar }} /> : <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-mais-2 text-rouille"><Users /></span>}
           <span className="min-w-0 flex-1">
             <span className="flex justify-between gap-2"><span className="truncate font-semibold">{nameOf(c)}</span><span className="shrink-0 text-sm text-gris">{ago(c.last_message_at)}</span></span>
-            {c.listing_title && <span className="block truncate text-sm font-medium text-foret-2">Annonce : {c.listing_title}</span>}
+            {c.listing_title && <span className="block truncate text-sm font-medium text-vert-2">Annonce : {c.listing_title}</span>}
             <span className={`block truncate ${c.unread ? 'font-semibold' : 'text-gris'}`}>{c.last_kind ? `${c.last_sender_id === me.id ? 'Vous : ' : ''}${c.last_deleted ? 'Message supprimé' : KIND[c.last_kind] ?? c.last_body}` : 'Aucun message'}</span>
           </span>
           {c.unread > 0 && <Badge n={c.unread} />}

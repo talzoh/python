@@ -37,7 +37,7 @@ export function FollowButton({ id, following, className }: { id: string; followi
   }
   return <>
     <button type="button" className={`${on ? 'btn-line' : 'btn-primary'} ${className ?? ''}`} aria-pressed={on} disabled={busy} onClick={toggle}>{on ? t('Abonné(e)') : t('Suivre')}</button>
-    {error && <p role="alert" className="text-sm text-terre">{error}</p>}
+    {error && <p role="alert" className="text-sm text-rouille">{error}</p>}
   </>;
 }
 
@@ -55,7 +55,7 @@ export function BlockButton({ id, blocked }: { id: string; blocked: boolean }) {
   }
   return <>
     <button type="button" className="btn-line" disabled={busy} onClick={toggle}>{blocked ? 'Débloquer' : 'Bloquer'}</button>
-    {error && <p role="alert" className="text-sm text-terre">{error}</p>}
+    {error && <p role="alert" className="text-sm text-rouille">{error}</p>}
   </>;
 }
 

@@ -511,14 +511,14 @@ isOneToOne: false
                   ]
                 },"notification_preferences": {
                   Row: {
-                    "answer": boolean,"comment": boolean,"follow": boolean,"group": boolean,"like": boolean,"listing": boolean,"message": boolean,"reply": boolean,"user_id": string
+                    "answer": boolean,"comment": boolean,"follow": boolean,"group": boolean,"like": boolean,"listing": boolean,"message": boolean,"order": boolean,"reply": boolean,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "answer"?: boolean,"comment"?: boolean,"follow"?: boolean,"group"?: boolean,"like"?: boolean,"listing"?: boolean,"message"?: boolean,"reply"?: boolean,"user_id": string
+                    "answer"?: boolean,"comment"?: boolean,"follow"?: boolean,"group"?: boolean,"like"?: boolean,"listing"?: boolean,"message"?: boolean,"order"?: boolean,"reply"?: boolean,"user_id": string
                   }
                   Update: {
-                    "answer"?: boolean,"comment"?: boolean,"follow"?: boolean,"group"?: boolean,"like"?: boolean,"listing"?: boolean,"message"?: boolean,"reply"?: boolean,"user_id"?: string
+                    "answer"?: boolean,"comment"?: boolean,"follow"?: boolean,"group"?: boolean,"like"?: boolean,"listing"?: boolean,"message"?: boolean,"order"?: boolean,"reply"?: boolean,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -531,14 +531,14 @@ isOneToOne: true
                   ]
                 },"notifications": {
                   Row: {
-                    "actor_id": string | null,"comment_id": string | null,"conversation_id": string | null,"created_at": string,"id": number,"listing_id": string | null,"message": string | null,"post_id": string | null,"read_at": string | null,"type": Database["public"]['Enums']["notification_type"],"user_id": string
+                    "actor_id": string | null,"comment_id": string | null,"conversation_id": string | null,"created_at": string,"id": number,"listing_id": string | null,"message": string | null,"order_id": string | null,"post_id": string | null,"read_at": string | null,"type": Database["public"]['Enums']["notification_type"],"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "actor_id"?: string | null,"comment_id"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"id"?: never,"listing_id"?: string | null,"message"?: string | null,"post_id"?: string | null,"read_at"?: string | null,"type": Database["public"]['Enums']["notification_type"],"user_id": string
+                    "actor_id"?: string | null,"comment_id"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"id"?: never,"listing_id"?: string | null,"message"?: string | null,"order_id"?: string | null,"post_id"?: string | null,"read_at"?: string | null,"type": Database["public"]['Enums']["notification_type"],"user_id": string
                   }
                   Update: {
-                    "actor_id"?: string | null,"comment_id"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"id"?: never,"listing_id"?: string | null,"message"?: string | null,"post_id"?: string | null,"read_at"?: string | null,"type"?: Database["public"]['Enums']["notification_type"],"user_id"?: string
+                    "actor_id"?: string | null,"comment_id"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"id"?: never,"listing_id"?: string | null,"message"?: string | null,"order_id"?: string | null,"post_id"?: string | null,"read_at"?: string | null,"type"?: Database["public"]['Enums']["notification_type"],"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -566,6 +566,12 @@ isOneToOne: false
       referencedRelation: "listings"
       referencedColumns: ["id"]
     },{
+      foreignKeyName: "notifications_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "notifications_post_id_fkey"
       columns: ["post_id"]
 isOneToOne: false
@@ -574,6 +580,44 @@ isOneToOne: false
     },{
       foreignKeyName: "notifications_user_id_fkey"
       columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"orders": {
+                  Row: {
+                    "buyer_id": string,"buyer_phone": string | null,"cancelled_by": string | null,"created_at": string,"delivery": Database["public"]['Enums']["order_delivery"],"id": string,"listing_id": string | null,"note": string | null,"place": string | null,"price_xof": number,"quantity": number,"seller_id": string,"status": Database["public"]['Enums']["order_status"],"title": string,"total_xof": number,"unit": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "buyer_id": string,"buyer_phone"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"delivery": Database["public"]['Enums']["order_delivery"],"id"?: string,"listing_id"?: string | null,"note"?: string | null,"place"?: string | null,"price_xof": number,"quantity": number,"seller_id": string,"status"?: Database["public"]['Enums']["order_status"],"title": string,"total_xof": number,"unit": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "buyer_id"?: string,"buyer_phone"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"delivery"?: Database["public"]['Enums']["order_delivery"],"id"?: string,"listing_id"?: string | null,"note"?: string | null,"place"?: string | null,"price_xof"?: number,"quantity"?: number,"seller_id"?: string,"status"?: Database["public"]['Enums']["order_status"],"title"?: string,"total_xof"?: number,"unit"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "orders_buyer_id_fkey"
+      columns: ["buyer_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "orders_cancelled_by_fkey"
+      columns: ["cancelled_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "orders_listing_id_fkey"
+      columns: ["listing_id"]
+isOneToOne: false
+      referencedRelation: "listings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "orders_seller_id_fkey"
+      columns: ["seller_id"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -958,8 +1002,14 @@ isOneToOne: false
               "id": string,"kind": Database["public"]['Enums']["conversation_kind"],"last_body": string,"last_deleted": boolean,"last_kind": Database["public"]['Enums']["message_kind"],"last_message_at": string,"last_sender_id": string,"listing_id": string,"listing_title": string,"other_avatar": string,"other_first_name": string,"other_id": string,"other_last_name": string,"other_verified": boolean,"title": string,"unread": number
             }[]
                            },
+"place_order":
+{ Args: { "p_delivery": Database["public"]['Enums']["order_delivery"],"p_listing_id": string,"p_note"?: string,"p_phone"?: string,"p_place"?: string,"p_price": number,"p_quantity": number }; Returns: string
+                           },
 "save_listing":
 { Args: { "p_data": Json,"p_id": string,"p_media"?: Json }; Returns: string
+                           },
+"set_order_status":
+{ Args: { "p_order_id": string,"p_status": Database["public"]['Enums']["order_status"] }; Returns: undefined
                            },
 "start_direct_conversation":
 { Args: { "p_listing_id"?: string,"p_other": string }; Returns: string
@@ -969,7 +1019,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_type": "agriculteur"|"eleveur"|"agriculteur_eleveur"|"acheteur"|"vendeur_materiel"|"fournisseur"|"technicien","animal_event_kind": "pesee"|"alimentation"|"vaccination"|"soin"|"saillie"|"mise_bas"|"vente"|"mortalite"|"autre","animal_species": "bovin"|"ovin"|"caprin"|"volaille"|"porcin"|"equin"|"asin"|"camelin"|"lapin"|"poisson"|"autre","animal_status": "actif"|"vendu"|"mort","app_role": "member"|"moderator"|"admin","contact_visibility": "members"|"mutual"|"private","conversation_kind": "direct"|"group"|"community","crop_event_kind": "semis"|"irrigation"|"fertilisation"|"traitement"|"entretien"|"recolte"|"autre","crop_status": "planifiee"|"en_cours"|"recoltee"|"abandonnee","listing_status": "active"|"paused"|"sold","media_kind": "image"|"video","message_kind": "text"|"image"|"video"|"audio"|"file","notification_type": "follow"|"like"|"comment"|"reply"|"answer"|"message"|"group"|"listing"|"alert","post_kind": "actualite"|"question"|"conseil"|"recolte"|"elevage"|"tutoriel","report_status": "ouvert"|"traite"|"rejete","report_target": "post"|"comment"|"listing"|"profile"|"message","transaction_kind": "depense"|"recette","verification_status": "en_attente"|"acceptee"|"refusee"
+            "account_type": "agriculteur"|"eleveur"|"agriculteur_eleveur"|"acheteur"|"vendeur_materiel"|"fournisseur"|"technicien","animal_event_kind": "pesee"|"alimentation"|"vaccination"|"soin"|"saillie"|"mise_bas"|"vente"|"mortalite"|"autre","animal_species": "bovin"|"ovin"|"caprin"|"volaille"|"porcin"|"equin"|"asin"|"camelin"|"lapin"|"poisson"|"autre","animal_status": "actif"|"vendu"|"mort","app_role": "member"|"moderator"|"admin","contact_visibility": "members"|"mutual"|"private","conversation_kind": "direct"|"group"|"community","crop_event_kind": "semis"|"irrigation"|"fertilisation"|"traitement"|"entretien"|"recolte"|"autre","crop_status": "planifiee"|"en_cours"|"recoltee"|"abandonnee","listing_status": "active"|"paused"|"sold","media_kind": "image"|"video","message_kind": "text"|"image"|"video"|"audio"|"file","notification_type": "follow"|"like"|"comment"|"reply"|"answer"|"message"|"group"|"listing"|"alert"|"order","order_delivery": "retrait"|"livraison","order_status": "en_attente"|"confirmee"|"livree"|"refusee"|"annulee","post_kind": "actualite"|"question"|"conseil"|"recolte"|"elevage"|"tutoriel","report_status": "ouvert"|"traite"|"rejete","report_target": "post"|"comment"|"listing"|"profile"|"message","transaction_kind": "depense"|"recette","verification_status": "en_attente"|"acceptee"|"refusee"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1089,7 +1139,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_type": ["agriculteur", "eleveur", "agriculteur_eleveur", "acheteur", "vendeur_materiel", "fournisseur", "technicien"],"animal_event_kind": ["pesee", "alimentation", "vaccination", "soin", "saillie", "mise_bas", "vente", "mortalite", "autre"],"animal_species": ["bovin", "ovin", "caprin", "volaille", "porcin", "equin", "asin", "camelin", "lapin", "poisson", "autre"],"animal_status": ["actif", "vendu", "mort"],"app_role": ["member", "moderator", "admin"],"contact_visibility": ["members", "mutual", "private"],"conversation_kind": ["direct", "group", "community"],"crop_event_kind": ["semis", "irrigation", "fertilisation", "traitement", "entretien", "recolte", "autre"],"crop_status": ["planifiee", "en_cours", "recoltee", "abandonnee"],"listing_status": ["active", "paused", "sold"],"media_kind": ["image", "video"],"message_kind": ["text", "image", "video", "audio", "file"],"notification_type": ["follow", "like", "comment", "reply", "answer", "message", "group", "listing", "alert"],"post_kind": ["actualite", "question", "conseil", "recolte", "elevage", "tutoriel"],"report_status": ["ouvert", "traite", "rejete"],"report_target": ["post", "comment", "listing", "profile", "message"],"transaction_kind": ["depense", "recette"],"verification_status": ["en_attente", "acceptee", "refusee"]
+            "account_type": ["agriculteur", "eleveur", "agriculteur_eleveur", "acheteur", "vendeur_materiel", "fournisseur", "technicien"],"animal_event_kind": ["pesee", "alimentation", "vaccination", "soin", "saillie", "mise_bas", "vente", "mortalite", "autre"],"animal_species": ["bovin", "ovin", "caprin", "volaille", "porcin", "equin", "asin", "camelin", "lapin", "poisson", "autre"],"animal_status": ["actif", "vendu", "mort"],"app_role": ["member", "moderator", "admin"],"contact_visibility": ["members", "mutual", "private"],"conversation_kind": ["direct", "group", "community"],"crop_event_kind": ["semis", "irrigation", "fertilisation", "traitement", "entretien", "recolte", "autre"],"crop_status": ["planifiee", "en_cours", "recoltee", "abandonnee"],"listing_status": ["active", "paused", "sold"],"media_kind": ["image", "video"],"message_kind": ["text", "image", "video", "audio", "file"],"notification_type": ["follow", "like", "comment", "reply", "answer", "message", "group", "listing", "alert", "order"],"order_delivery": ["retrait", "livraison"],"order_status": ["en_attente", "confirmee", "livree", "refusee", "annulee"],"post_kind": ["actualite", "question", "conseil", "recolte", "elevage", "tutoriel"],"report_status": ["ouvert", "traite", "rejete"],"report_target": ["post", "comment", "listing", "profile", "message"],"transaction_kind": ["depense", "recette"],"verification_status": ["en_attente", "acceptee", "refusee"]
           }
         }
 } as const

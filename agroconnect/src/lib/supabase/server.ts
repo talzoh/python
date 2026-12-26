@@ -22,7 +22,7 @@ export async function db() {
   });
 }
 
-const ME = 'id,first_name,last_name,account_type,region_id,department_id,commune,activity,bio,products,avatar_path,show_online,role,verified_at,suspended_at';
+const ME = 'id,first_name,last_name,account_type,region_id,department_id,commune,activity,bio,products,avatar_path,show_online,role,verified_at,suspended_at,posts_count,following_count';
 
 /** Membre connecté, ou null. Mis en cache pour la durée du rendu. */
 export const getMe = cache(async () => {
