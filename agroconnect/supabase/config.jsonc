@@ -4,7 +4,7 @@
   // https://supabase.com/docs/guides/local-development/cli/config
   // A string used to distinguish different Supabase projects on the same host. Defaults to the
   // working directory name when running `supabase init`.
-  "project_id": "agroconnect",
+  "project_id": "agrolink",
 
   "api": {
     "enabled": true,
@@ -272,8 +272,8 @@
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "template": {
-        "confirmation": { "subject": "Activez votre compte Agro’Connect", "content_path": "./supabase/templates/confirmation.html" },
-        "recovery": { "subject": "Changez votre mot de passe Agro’Connect", "content_path": "./supabase/templates/recovery.html" }
+        "confirmation": { "subject": "Activez votre compte AgroLink", "content_path": "./supabase/templates/confirmation.html" },
+        "recovery": { "subject": "Changez votre mot de passe AgroLink", "content_path": "./supabase/templates/recovery.html" }
       },
       "otp_expiry": 3600,
 

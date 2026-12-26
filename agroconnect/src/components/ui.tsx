@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { BadgeCheck, ChevronLeft } from 'lucide-react';
 import { fullName, mediaUrl } from '@/lib/format';
 
-/** Marque : l'apostrophe d'Agro’Connect devient une graine qui germe. */
+/** Marque AgroLink : une graine qui germe. */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className={`inline-flex items-center font-display text-xl font-extrabold tracking-tight ${light ? 'text-white' : 'text-foret'}`}>
@@ -13,7 +13,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <path d="M16 17c0-6 3.500-10 10-10.500C26.500 13 22.500 17 16 17Z" fill="#8cc152" />
         <path d="M16 21c0-4.500-2.700-7.500-8.500-8C7.500 18 10.500 21 16 21Z" fill={light ? '#1d5a3f' : '#e6f2d6'} />
       </svg>
-      AGRO<span className="text-mais">’</span>CONNECT
+      <span>Agro<span className={light ? 'text-mais' : 'text-foret-2'}>Link</span></span>
     </span>
   );
 }

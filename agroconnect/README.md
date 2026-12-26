@@ -1,4 +1,4 @@
-# AGRO’CONNECT
+# AgroLink
 
 « Connecter les producteurs, partager le savoir, développer l’agriculture. »
 

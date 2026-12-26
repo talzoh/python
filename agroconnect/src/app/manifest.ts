@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'AGRO’CONNECT', short_name: 'Agro’Connect', lang: 'fr', start_url: '/', display: 'standalone',
+    name: 'AgroLink', short_name: 'AgroLink', lang: 'fr', start_url: '/', display: 'standalone',
     description: 'Connecter les producteurs, partager le savoir, développer l’agriculture.',
     background_color: '#123c2a', theme_color: '#123c2a',
     icons: [

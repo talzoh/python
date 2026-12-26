@@ -9,7 +9,7 @@ import { ActionForm } from './forms';
 import { MediaPicker } from './media';
 import { Field, Select, Textarea } from './ui';
 
-const DRAFT = 'agroconnect:brouillon';
+const DRAFT = 'agrolink:brouillon';
 const KINDS = (['actualite', 'question', 'conseil', 'recolte', 'elevage'] as const);
 
 export function Composer({ categories, shared, kind: initialKind }: { categories: [string, string][]; shared: Post | null; kind: 'actualite' | 'question' }) {

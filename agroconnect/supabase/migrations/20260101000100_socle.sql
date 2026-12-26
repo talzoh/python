@@ -1,4 +1,4 @@
--- AGRO'CONNECT — socle : types, référentiels, profils, fonctions d'autorisation
+-- AgroLink — socle : types, référentiels, profils, fonctions d'autorisation
 create extension if not exists unaccent with schema extensions;
 create extension if not exists pg_trgm with schema extensions;
 
@@ -166,7 +166,7 @@ begin
   insert into public.profiles (id, first_name, last_name, account_type, region_id, department_id, commune)
   values (new.id,
     coalesce(nullif(trim(m->>'first_name'), ''), 'Membre'),
-    coalesce(nullif(trim(m->>'last_name'), ''), 'Agro''Connect'),
+    coalesce(nullif(trim(m->>'last_name'), ''), 'AgroLink'),
     coalesce(nullif(m->>'account_type',''), 'acheteur')::public.account_type,
     nullif(m->>'region_id','')::smallint,
     nullif(m->>'department_id','')::smallint,

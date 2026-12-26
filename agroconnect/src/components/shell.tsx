@@ -66,7 +66,7 @@ export function Shell({ me, children }: { me: { first_name: string; last_name: s
     <div className="lg:grid lg:grid-cols-[16rem_1fr]">
       <a href="#contenu" className="btn-mais fixed left-2 top-2 z-50 -translate-y-24 focus:translate-y-0">Aller au contenu</a>
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-trait bg-white p-4 lg:flex">
-        <Link href="/" aria-label="Agro’Connect, accueil" className="mb-6 px-2"><Logo /></Link>
+        <Link href="/" aria-label="AgroLink, accueil" className="mb-6 px-2"><Logo /></Link>
         <nav aria-label="Navigation principale" className="space-y-1">
           {NAV.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} aria-current={isOn(path, href) ? 'page' : undefined}
@@ -82,7 +82,7 @@ export function Shell({ me, children }: { me: { first_name: string; last_name: s
         <header className={`sticky top-0 z-30 border-b border-trait bg-white ${inChat ? 'hidden lg:block' : ''}`}>
           <Offline />
           <div className="mx-auto flex h-14 max-w-5xl items-center gap-1 px-3">
-            <Link href="/" aria-label="Agro’Connect, accueil" className="lg:hidden"><Logo /></Link>
+            <Link href="/" aria-label="AgroLink, accueil" className="lg:hidden"><Logo /></Link>
             <form action="/recherche" role="search" className="hidden flex-1 lg:block">
               <input name="q" type="search" aria-label="Rechercher" placeholder="Rechercher un producteur, un produit, un conseil" className="input max-w-lg" />
             </form>

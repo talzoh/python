@@ -13,9 +13,9 @@ const description = 'Connecter les producteurs, partager le savoir, développer 
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
-  title: { default: 'AGRO’CONNECT', template: '%s | Agro’Connect' },
+  title: { default: 'AgroLink', template: '%s | AgroLink' },
   description,
-  openGraph: { siteName: 'Agro’Connect', locale: 'fr_SN', type: 'website', description },
+  openGraph: { siteName: 'AgroLink', locale: 'fr_SN', type: 'website', description },
   icons: { icon: '/icons/icon-192.png', apple: '/icons/icon-192.png' },
 };
 export const viewport: Viewport = { themeColor: '#123c2a', width: 'device-width', initialScale: 1, viewportFit: 'cover' };

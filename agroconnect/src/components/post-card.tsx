@@ -85,9 +85,9 @@ export function PostCard({ post, full, onRemoved }: { post: Post; full?: boolean
   }
   async function external() {
     const url = `${location.origin}/p/${post.id}`;
-    const text = post.tutorial?.title ?? (post.body.slice(0, 120) || 'Publication Agro’Connect');
+    const text = post.tutorial?.title ?? (post.body.slice(0, 120) || 'Publication AgroLink');
     try {
-      if (navigator.share) await navigator.share({ title: 'Agro’Connect', text, url });
+      if (navigator.share) await navigator.share({ title: 'AgroLink', text, url });
       else { await navigator.clipboard.writeText(url); setNote('Lien copié.'); }
     } catch { /* partage annulé par l'utilisateur */ }
   }

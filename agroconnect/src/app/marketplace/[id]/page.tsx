@@ -62,7 +62,7 @@ export default async function Page({ params }: Props) {
           {!mine && <>
             <ActionForm action={startConversation} submit={t('Écrire au vendeur')} button="btn-primary w-full"><input type="hidden" name="other" value={l.seller_id} /><input type="hidden" name="listing" value={l.id} /></ActionForm>
             {phone && <a href={`tel:${phone}`} className="btn-soft w-full"><Phone className="size-4" /> {t('Appeler')} {phone}</a>}
-            <p className="rounded-lg bg-mais-2 p-3 text-sm">N’envoyez pas d’argent avant d’avoir vu le produit. Agro’Connect n’encaisse aucun paiement et ne vous demandera jamais votre code Wave ou Orange Money.</p>
+            <p className="rounded-lg bg-mais-2 p-3 text-sm">N’envoyez pas d’argent avant d’avoir vu le produit. AgroLink n’encaisse aucun paiement et ne vous demandera jamais votre code Wave ou Orange Money.</p>
             <ReportButton type="listing" id={l.id} />
           </>}
         </div>

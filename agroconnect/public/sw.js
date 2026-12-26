@@ -1,4 +1,4 @@
-// Agro'Connect — cache hors connexion.
+// AgroLink — cache hors connexion.
 // Seuls les fichiers publics sont mis en cache. Aucune page personnelle, aucun message,
 // aucune réponse d'API : un téléphone est souvent partagé.
 const V = 'v1';
