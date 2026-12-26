@@ -2,7 +2,7 @@
 
 ## Essai avec un petit groupe, sans nom de domaine ni service d’e-mail
 
-1. Appliquer les migrations de `supabase/migrations/` au projet Supabase.
+1. Dans un projet Supabase neuf, *SQL Editor* : coller et exécuter une fois `supabase/installation.sql` (généré par `npm run db:bundle`).
 2. Supabase, *Authentication > Sign In / Providers > Email* : désactiver **Confirm email**, 8 caractères minimum avec lettres et chiffres.
 3. Vercel : importer le dépôt, *Root Directory* `agroconnect`, variables `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Vérifier que la branche de production est celle qui contient l’application. L’adresse du site est détectée.
 4. Supabase, *Authentication > URL Configuration* : mettre cette adresse dans *Site URL*.
